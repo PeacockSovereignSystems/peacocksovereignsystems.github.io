@@ -166,7 +166,7 @@ def contour_background():
 
 contour_background()
 
-# GPS-denied navigation illustration for the mission section.
+# GNSS-denied navigation illustration for the mission section.
 g = Graph()
 height = terrain(g)
 rover(g, -2.8, height(-2.8, -.8)-.7+.44*.9, -.8, .9)
@@ -174,4 +174,4 @@ route = [(-2.8,-.8),(-1.8,-.4),(-.6,.2),(.7,.5),(1.8,1.2),(3,1.5)]
 g.chain([(x,height(x,z)-.62,z) for x,z in route], gold=True, radius=4)
 for x,z in [(-1.5,1.8),(.8,-1.5),(2.8,2.3)]:
     g.chain([(x,height(x,z)-.7,z),(x,height(x,z)-.25,z)], gold=True, radius=4)
-render(g, "GPS-denied navigation using terrain landmarks", "gps-denied-navigation.svg")
+render(g, "GNSS-denied navigation using terrain landmarks", "gnss-denied-navigation.svg")

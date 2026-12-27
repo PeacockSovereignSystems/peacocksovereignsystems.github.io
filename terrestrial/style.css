@@ -2512,6 +2512,6 @@ main {
     .terrain-track-cursor { display: none; }
 }
 
-#gps-denied-navigation .capability-copy p + p { margin-top: 1rem; }
-#gps-denied-navigation .capability-copy { grid-column: 1 / -1; min-width: 0; width: 100%; }
-#gps-denied-navigation .capability-copy p { max-width: none; }
+#gnss-denied-navigation .capability-copy p + p { margin-top: 1rem; }
+#gnss-denied-navigation .capability-copy { grid-column: 1 / -1; min-width: 0; width: 100%; }
+#gnss-denied-navigation .capability-copy p { max-width: none; }

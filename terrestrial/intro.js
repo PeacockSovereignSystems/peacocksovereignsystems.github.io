@@ -86,7 +86,7 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timers = new Set();
     const capabilities = [
-        "GPS-Denied Navigation",
+        "GNSS-Denied Navigation",
         "Ground Robotics",
         "Survey Coverage",
         "Field Perception",
