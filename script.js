@@ -13,7 +13,7 @@ function previewDivision(route) {
     preview.dataset.preview = route.dataset.division;
     previewImage.src = route.querySelector(".route-thumb").src;
     previewLabel.textContent = route.querySelector(".route-label").textContent;
-    previewTitle.textContent = route.querySelector(".route-copy strong").textContent;
+    previewTitle.textContent = route.querySelector(".route-copy strong").firstChild.textContent.trim();
 }
 
 for (const route of routes) {

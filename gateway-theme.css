@@ -146,6 +146,7 @@
 .route-copy { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 4px; }
 .route-label { color: var(--route-accent); font-size: 10px; }
 .route-copy strong { font-size: clamp(17px, 1.65vw, 24px); line-height: 1.15; letter-spacing: -.035em; }
+.route-status { display: inline-block; color: var(--route-accent); font: 500 0.55em var(--sans); letter-spacing: 0; vertical-align: 0.12em; }
 .route-description { color: var(--muted); font-size: 13px; line-height: 1.4; }
 .route-arrow {
     flex: none;
