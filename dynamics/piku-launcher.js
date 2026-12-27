@@ -29,7 +29,7 @@
         if (gamePromise) return gamePromise;
         gamePromise = new Promise((resolve, reject) => {
             const script = document.createElement("script");
-            script.src = "piku-game.js?v=pss-piku-name-1";
+            script.src = "piku-game.js?v=pss-outline-3";
             script.onload = () => window.PikuDeepDive ? resolve(window.PikuDeepDive) : reject(new Error("Piku game did not initialize."));
             script.onerror = () => {
                 script.remove();

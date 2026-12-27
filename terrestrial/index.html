@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Peacock Terrestrial Empire is an independent research initiative focused on ground autonomy, terrain intelligence, and coordinated field robotics."
+    >
+
+    <meta name="pte-contact-email" content="lightfallpriest@gmail.com">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Peacock Terrestrial Empire | Ground Autonomy">
+    <meta property="og:description" content="Independent research in ground autonomy, terrain intelligence, and coordinated field robotics.">
+
+    <title>Peacock Terrestrial Empire | Ground Autonomy</title>
+
+    <style>
+        html.intro-active,
+        html.intro-active body { overflow: hidden; background: #000; }
+        html.intro-active .site-frame,
+        html.intro-active #back-to-top { visibility: hidden; }
+        html.intro-active .cinematic-intro {
+            position: fixed;
+            z-index: 1100;
+            inset: 0;
+            display: grid;
+            overflow: hidden;
+            place-items: center;
+            color: #f1f3f5;
+            background: #000;
+        }
+    </style>
+
+    <script>
+        (() => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const root = document.documentElement;
+            root.classList.add("intro-active");
+            window.__pdIntroFailsafe = window.setTimeout(() => {
+                root.classList.remove("intro-active");
+                document.querySelector("#cinematic-intro")?.setAttribute("aria-hidden", "true");
+                const site = document.querySelector(".site-frame");
+                if (site) site.inert = false;
+                document.body?.style.removeProperty("overflow");
+                window.dispatchEvent(new Event("pd-intro-dismissed"));
+            }, 16000);
+        })();
+    </script>
+
+    <link rel="icon" type="image/png" href="assets/logo/icon_dark.png">
+    <link rel="stylesheet" href="style.css?v=terrestrial-1">
+    <link rel="stylesheet" href="intro.css?v=terrestrial-1">
+
+    <script src="terrestrial-background.js?v=terrestrial-1" defer></script>
+    <script src="script.js?v=terrestrial-1" defer></script>
+    <script src="intro.js?v=terrestrial-1" defer></script>
+    <script src="piku-launcher.js?v=terrestrial-jump-3" defer></script>
+
+<style>
+        .division-select-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            min-height: 42px;
+            padding: .5rem .7rem;
+            border: 1px solid var(--gold-border, #866c40);
+            color: var(--gold-text, #e6c78b);
+            background: rgba(0, 0, 0, .72);
+            font: 600 .66rem var(--font-mono, monospace);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .division-select-link:hover { border-color: var(--gold-bright, #e6c78b); color: #fff; }
+        .division-select-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        @media (max-width: 600px) {
+            .header-controls { display: grid; grid-template-columns: auto auto; }
+            .division-select-link { grid-column: 1 / -1; min-height: 32px; padding: .3rem .45rem; font-size: .6rem; }
+        }
+        .pss-return { margin: 1.25rem 0; }
+        .pss-return a { color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+        .pss-return a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    </style>
+</head>
+
+<body>
+    <section class="cinematic-intro" id="cinematic-intro" aria-label="Peacock Terrestrial Empire introduction" aria-hidden="true">
+        <div class="intro-shots" aria-hidden="true">
+            <svg class="intro-scene" data-scene="1" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="2" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="3" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="4" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="5" viewBox="0 0 1200 675" role="presentation"></svg>
+        </div>
+        <div class="intro-caption" aria-hidden="true">
+            <span class="intro-caption-index"></span>
+            <span class="intro-caption-rule"></span>
+            <span class="intro-caption-title"></span>
+        </div>
+        <div class="intro-vignette" aria-hidden="true"></div>
+        <div class="intro-convergence" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="presentation">
+  <defs>
+    <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#ffe477"/><stop offset=".5" stop-color="#d99b19"/><stop offset="1" stop-color="#ffd75b"/></linearGradient>
+    <linearGradient id="band" x2="1" y2="1"><stop stop-color="#46008d"/><stop offset=".45" stop-color="#26004d"/><stop offset=".8" stop-color="#43008c"/><stop offset="1" stop-color="#22003f"/></linearGradient>
+    <radialGradient id="node" cx="30%" cy="25%" r="80%"><stop stop-color="#ffe573"/><stop offset=".55" stop-color="#f2b600"/><stop offset="1" stop-color="#9b6600"/></radialGradient>
+    <path id="wordarc" d="M24 200 A176 176 0 0 0 376 200"/>
+  </defs>
+  <g class="terrain-emblem-lines">
+    <g fill="none" stroke="#f2b600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M200 68v62 M142 89l39 85 M258 89l-39 85 M102 135l73 51 M298 135l-73 51 M88 193l86 10 M312 193l-86 10"/>
+      <path pathLength="1" d="M188 151l12 27 12-27 M200 145v33 M187 178h26l-13 28z M200 206v129 M183 335h34"/>
+    </g>
+    <g fill="url(#node)">
+      <circle cx="200" cy="68" r="7.5"/><circle cx="142" cy="89" r="7.5"/><circle cx="258" cy="89" r="7.5"/>
+      <circle cx="102" cy="135" r="7.5"/><circle cx="298" cy="135" r="7.5"/><circle cx="88" cy="193" r="7.5"/><circle cx="312" cy="193" r="7.5"/>
+      <circle cx="188" cy="151" r="4.2"/><circle cx="200" cy="145" r="4.8"/><circle cx="212" cy="151" r="4.2"/>
+    </g>
+  </g>
+  <g>
+    <path id="terrain-ridge" d="M69 267 L116 251 154 235 193 251 237 222 287 251 323 266" fill="none" stroke="#f2b600" stroke-width="2" stroke-linejoin="round"/>
+    <circle id="terrain-moving-dot" visibility="hidden" r="5.5" fill="url(#node)" stroke="#ffd75b" stroke-width="1">
+      <animateMotion id="terrain-dot-motion" begin="indefinite" dur="0.8s" repeatCount="2" fill="freeze" path="M69 267 L116 251 154 235 193 251 237 222 287 251 323 266"/>
+    </circle>
+  </g>
+</svg>
+
+        </div>
+        <div class="intro-lockup" aria-hidden="true">
+            <div class="intro-logo-mark">
+                <img src="assets/logo/dark_full.png" alt="">
+                <span class="intro-logo-glint"></span>
+            </div>
+            <p class="intro-tagline" lang="hi"><span>संप्रभुता। एकत्व। नियंत्रण।</span></p>
+        </div>
+        <audio id="intro-music" autoplay preload="auto">
+            <source src="assets/audio/orbital-fanfare.mp3?v=17" type="audio/mpeg">
+            <source src="assets/audio/orbital-fanfare.wav?v=1" type="audio/wav">
+        </audio>
+        <script>
+            (() => {
+                const music = document.getElementById("intro-music");
+                if (!document.documentElement.classList.contains("intro-active")) {
+                    music.autoplay = false;
+                    music.pause();
+                    return;
+                }
+                music.volume = .62;
+                music.play()?.catch(() => {
+                    // The browser may require a user gesture for audible playback.
+                });
+            })();
+        </script>
+        <button class="intro-sound" type="button" id="intro-sound" aria-label="Intro sound" aria-pressed="true">Disable audio</button>
+        <button class="intro-skip" type="button" id="intro-skip">Skip intro <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div class="site-frame">
+
+        <!-- =========================================================
+             HEADER
+             ========================================================= -->
+
+        <header class="site-header" id="top">
+
+            <div class="header-backdrop" aria-hidden="true">
+                <span class="header-glow header-glow-left"></span>
+                <span class="header-glow header-glow-center"></span>
+                <span class="header-glow header-glow-right"></span>
+            </div>
+
+            <div class="brand-lockup">
+
+                <div class="brand-primary-row">
+
+                    <div class="brand-logo-shell">
+                        <!--
+                            Replace or retain:
+                            assets/logo/dark_full.png
+                        -->
+                        <img
+                            class="brand-logo"
+                            src="assets/logo/dark_full.png"
+                            alt="Peacock Terrestrial Empire emblem"
+                            data-fallback-image
+                        >
+
+                        <span class="brand-logo-fallback" aria-hidden="true">
+                            Peacock Terrestrial Empire
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <a class="division-select-link" href="../index.html#division-selection" aria-label="Return to division selection">
+                    <span aria-hidden="true">←</span> Division selection
+                </a>
+                <button class="piku-header-button" type="button" data-meet-piku aria-haspopup="dialog">
+                    <img src="assets/icons/piku.svg?v=20261218-1" alt="" aria-hidden="true">
+                    <span>Meet Piku</span>
+                </button>
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-navigation"
+                >
+                    <span class="menu-toggle-label">MENU</span>
+
+                    <span class="menu-toggle-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- =========================================================
+             MAIN PAGE GRID
+             ========================================================= -->
+
+        <div class="page-grid">
+            <div class="sidebar-rail">
+            <aside class="sidebar" id="site-navigation" aria-label="Primary navigation">
+                <div class="sidebar-heading">MENU</div>
+                <nav class="sidebar-nav">
+                    <div class="nav-group">
+                        <a class="nav-link is-active" href="#mission" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true"><img src="assets/icons/mission.svg" alt=""></span>
+                            <span class="nav-copy"><strong>Current Mission</strong><small>Ground autonomy focus</small></span>
+                        </a>
+                        <a class="nav-link" href="#latest-work" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true"><img src="assets/icons/latest-work.svg" alt=""></span>
+                            <span class="nav-copy"><strong>Research Heritage</strong></span>
+                        </a>
+                        <a class="nav-link" href="#lineage" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true"><img src="assets/icons/technology.svg" alt=""></span>
+                            <span class="nav-copy"><strong>Earlier Robotics Research</strong></span>
+                        </a>
+                        <a class="nav-link" href="#products" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true"><img src="assets/icons/products.svg" alt=""></span>
+                            <span class="nav-copy"><strong>Research Directions</strong><small>Field robotics and navigation</small></span>
+                        </a>
+                        <a class="nav-link" href="#principles" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true"><img src="assets/icons/technology.svg" alt=""></span>
+                            <span class="nav-copy"><strong>Research Approach</strong><small>Methods and validation</small></span>
+                        </a>
+                        <a class="nav-link" href="#founder" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true"><img src="assets/icons/team.svg" alt=""></span>
+                            <span class="nav-copy"><strong>The Founder</strong></span>
+                        </a>
+                        <a class="nav-link" href="#questions" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true"><img src="assets/icons/questions.svg" alt=""></span>
+                            <span class="nav-copy"><strong>Research Questions</strong><small>Questions shaping our work</small></span>
+                        </a>
+                    </div>
+                    <div class="nav-divider"></div>
+                    <div class="sidebar-research-details">
+                        <div class="sidebar-status"><div><strong>RESEARCH FOCUS</strong><span>GPS-DENIED NAVIGATION</span><span>PERCEPTION AND MAPPING</span><span>GROUND AUTONOMY</span></div></div>
+                        <div class="sidebar-status"><div><strong>RESEARCH HERITAGE</strong><span>AGRI-DRONE RL</span><span>SWARM CONTROL</span><span>REFLECT-AUG-SEG</span></div></div>
+                        <div class="sidebar-status"><div><strong>DEVELOPMENT PATH</strong><span>FIELD SIMULATION</span><span>REPRODUCIBLE EVALUATION</span></div></div>
+                    </div>
+                    <div class="nav-divider"></div>
+                    <div class="nav-group nav-group-compact">
+                        <a class="small-nav-link" href="../index.html#division-selection">← Division selection</a>
+                        <a class="small-nav-link" href="#contact">Contact</a>
+                        <a class="small-nav-link" href="#top">Return to Top</a>
+                    </div>
+                </nav>
+                <div class="sidebar-status"><span class="status-light" aria-hidden="true"></span><div><strong>RESEARCH STATUS</strong><span>TERRESTRIAL SYSTEMS</span></div></div>
+            </aside>
+            </div>
+            <main id="main-content">
+                <section class="content-section hero-section" id="mission" data-section>
+                    <div class="section-rule"></div>
+                    <div class="hero-heading-row">
+                        <div><p class="section-kicker">RESEARCH PROGRAM</p><h1>Ground Autonomy and Terrestrial Intelligence.</h1></div>
+                        <div class="mission-status"><span class="mission-status-label">RESEARCH AREA</span><strong>FIELD ROBOTICS</strong><span class="mission-status-label">RESEARCH STATUS</span><strong>PROSPECTIVE</strong></div>
+                    </div>
+                    <div class="hero-grid">
+                        <div class="hero-copy">
+                            <p class="lead-copy">Peacock Terrestrial Empire is a research initiative exploring autonomous ground systems, terrain intelligence, and coordinated field robotics.</p>
+                            <p>The founding philosophy is Sovereignty, Singularity, Control <span lang="sa">(संप्रभुता। एकत्व। नियंत्रण।)</span>. The program explores navigation without reliable GPS through terrain-relative localization, onboard sensing, and reproducible simulation.</p>
+                            <div class="hero-actions"><a class="primary-button" href="#products">Explore Research Directions</a></div>
+                        </div>
+                    </div>
+                    <div class="mission-facts">
+                        <article class="fact-cell"><span class="fact-number">01</span><strong>GPS-DENIED NAVIGATION</strong><p>Explore localization and route planning using onboard sensing and terrain landmarks.</p></article>
+                        <article class="fact-cell"><span class="fact-number">02</span><strong>GROUND AUTONOMY</strong><p>Plan and control movement across changing terrain.</p></article>
+                        <article class="fact-cell"><span class="fact-number">03</span><strong>FIELD COORDINATION</strong><p>Study coverage and cooperation across ground robots.</p></article>
+                    </div>
+                    <div class="section-rule section-rule-bottom"></div>
+                </section>
+
+                <section class="content-section" id="latest-work" data-section>
+                    <header class="section-header"><div><p class="section-kicker">RESEARCH HERITAGE</p><h2>Previous work behind the program</h2></div></header>
+                    <p class="section-introduction">The founder’s earlier work in navigation, perception and multi-agent control provides a starting point for terrestrial research. These projects retain their original scope and ownership.</p>
+                    <article class="capability-row">
+                        <div class="capability-media"><img src="assets/images/ppo-trajectory.gif" alt="PPO trajectory in a vegetation utility field" loading="lazy"></div>
+                        <div class="capability-copy"><span class="capability-number">01 · COVERAGE</span><h3>Local navigation and survey planning</h3>
+                            <p>AgriDroneRL explored first-visit coverage in a vegetation utility field using PPO. The Boustrophedon Navigator studied lane-based coverage. These experiments inform questions about systematic field surveys.</p>
+                            <div class="project-links"><a href="https://github.com/lightfallpriest/AgriDroneRL">AgriDroneRL ↗</a><a href="https://github.com/lightfallpriest/first_order_boustrophedon_navigator">Boustrophedon Navigator ↗</a></div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="content-section" id="lineage" data-section>
+                    <header class="section-header"><div><p class="section-kicker">EARLIER ROBOTICS RESEARCH</p><h2>Coordination and perception</h2></div></header>
+                    <p class="section-introduction">These earlier experiments provide methods to examine in future ground-robot studies.</p>
+                    <article class="capability-row">
+                        <div class="capability-media"><img src="assets/images/hybrid-swarm.gif" alt="Hybrid swarm simulation" loading="lazy"></div>
+                        <div class="capability-copy"><span class="capability-number">02 · COORDINATION</span><h3>Multi-agent coverage</h3>
+                            <p>PPO-Driven Swarm Control combined learned movement, repulsion, graph consensus and adaptive roles in simulation.</p>
+                            <div class="project-links"><a href="https://github.com/lightfallpriest/PPO-driven-Swarm-Control">PPO-Driven Swarm Control ↗</a></div>
+                        </div>
+                    </article>
+                    <article class="capability-row capability-row-reverse">
+                        <div class="capability-media"><img src="assets/images/reflectivity.gif" alt="Range-aware perception visualization" loading="lazy"></div>
+                        <div class="capability-copy"><span class="capability-number">03 · PERCEPTION</span><h3>Mapping and spatial memory</h3>
+                            <p>Reflect-Aug-Seg investigated range-aware LiDAR augmentation for semantic segmentation. The VLMaps reimplementation explored visual-language spatial memory in indoor settings.</p>
+                            <div class="project-links"><a href="https://github.com/lightfallpriest/reflect-aug-seg">Reflect-Aug-Seg ↗</a><a href="https://github.com/lightfallpriest/vlmaps-reimplementation">VLMaps ↗</a></div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="content-section" id="products" data-section>
+                    <header class="section-header"><div><p class="section-kicker">PROSPECTIVE RESEARCH</p><h2>Terrestrial Research Directions</h2></div></header>
+                    <p class="section-introduction">These are intended areas of investigation. No terrestrial products or platforms are claimed as released.</p>
+                    <article class="capability-row" id="gps-denied-navigation">
+                        <div class="capability-copy">
+                            <span class="capability-number">RESEARCH DIRECTION · GPS-DENIED NAVIGATION</span>
+                            <h3>Perception-based navigation</h3>
+                            <p>When satellite positioning is unavailable or unreliable, a ground robot must estimate its motion and location from onboard observations. Cameras can track features across frames, while LiDAR can align successive point clouds or match observations to a previously surveyed map.</p>
+                            <p>Visual or LiDAR odometry can be combined with inertial measurements and wheel odometry to estimate pose. Each source has limits. Wheel slip, low texture, dust, changing light and repeated terrain features can introduce drift or ambiguous matches.</p>
+                            <p>Terrain-relative localization and simultaneous localization and mapping (SLAM) offer ways to refine the estimate as landmarks are revisited. A planner can use the resulting uncertainty and traversability map to choose routes, slow down or stop when localization becomes unreliable.</p>
+                            <p>Proposed evaluations include position drift over distance, relocalization time, route completion and performance under sensor degradation. These are research directions, with results dependent on the environment and sensor setup.</p>
+                        </div>
+                    </article>
+                    <div class="products-grid">
+                        <article class="product-card"><span class="capability-number">01 · MOBILITY</span><h3>Terrain-aware navigation</h3><p>Study how ground robots can plan around slopes, obstacles, and uncertain traversability.</p></article>
+                        <article class="product-card"><span class="capability-number">02 · PERCEPTION</span><h3>Field mapping</h3><p>Explore how range sensing and semantic maps can support repeatable surveys in changing environments.</p></article>
+                        <article class="product-card"><span class="capability-number">03 · COORDINATION</span><h3>Ground robot teams</h3><p>Investigate task allocation, coverage and communication-aware coordination across robots.</p></article>
+                    </div>
+                </section>
+
+                <section class="content-section" id="principles" data-section>
+                    <header class="section-header"><div><p class="section-kicker">RESEARCH APPROACH</p><h2>Principles for Field Robotics</h2></div></header>
+                    <div class="engagement-grid">
+                        <article class="engagement-card"><span class="capability-number">01 · MODELING</span><h4>First-principles models</h4><p>State assumptions about vehicle motion, terrain and sensing before comparing methods.</p></article>
+                        <article class="engagement-card"><span class="capability-number">02 · SIMULATION</span><h4>Reproducible scenarios</h4><p>Document maps, parameters and conditions so experiments can be repeated.</p></article>
+                        <article class="engagement-card"><span class="capability-number">03 · EVALUATION</span><h4>Evidence and limits</h4><p>Measure coverage, route error and failure cases under defined conditions.</p></article>
+                    </div>
+                    <div class="engagement-contact" id="terrestrial-inquiry">
+                            <div>
+                                <p class="section-kicker">CONTACT</p>
+                                <h4>Have any questions?</h4>
+                                <p>Email <a href="mailto:lightfallpriest@gmail.com">lightfallpriest@gmail.com</a>.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                <section class="content-section" id="founder" data-section>
+                    <header class="section-header"><div><p class="section-kicker">FOUNDER</p><h2>Ayushman Mishra</h2></div></header>
+                    <p class="section-introduction">Robotics engineer working across control, modeling, simulation, perception and multi-agent autonomy. Earlier work spans navigation, coverage and terrain reconstruction.</p>
+                    <div class="project-links"><a href="https://github.com/lightfallpriest">GitHub ↗</a><a href="https://www.linkedin.com/in/lightfallpriest/">LinkedIn ↗</a><a href="mailto:lightfallpriest@gmail.com" data-contact-link>Email ↗</a></div>
+                </section>
+                <section class="content-section" id="questions" data-section>
+                    <header class="section-header"><div><p class="section-kicker">RESEARCH QUESTIONS</p><h2>Questions Shaping the Program</h2></div></header>
+                    <ol class="question-list">
+                        <li><span class="question-number">01</span><div><h3>How should a robot evaluate a slope?</h3><p>What sensing and uncertainty estimates make traversability assessments useful?</p></div></li>
+                        <li><span class="question-number">02</span><div><h3>How should a team divide a survey?</h3><p>How can robots cover an area while limiting overlap and communication demands?</p></div></li>
+                        <li><span class="question-number">03</span><div><h3>How can maps remain useful over time?</h3><p>How should observations be updated when terrain or obstacles change?</p></div></li>
+                    </ol>
+                </section>
+                <footer class="site-footer" id="contact">
+                    <div class="footer-announcement"><strong>Peacock Terrestrial Empire · Ground Autonomy and Terrestrial Intelligence</strong><p lang="sa">संप्रभुता। एकत्व। नियंत्रण।</p></div>
+                    <nav class="footer-navigation" aria-label="Footer navigation">
+                        <a href="#terrestrial-inquiry">Contact</a><a href="#mission">Research program</a><a href="#latest-work">Research heritage</a><a href="#products">Research directions</a><a href="../index.html#division-selection">← Division selection</a>
+                    </nav>
+                    <div class="footer-meta"><p>Peacock Terrestrial Empire</p><a href="#top">Back to top ↑</a></div>
+                </footer>
+            </main>
+        </div>
+    </div>
+    <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top" hidden>↑ TOP</a>
+</body>
+</html>

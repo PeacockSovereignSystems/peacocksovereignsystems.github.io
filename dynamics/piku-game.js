@@ -240,6 +240,79 @@
         });
     };
 
+    // Match the paths painted by drawSubmarine in its local coordinates.
+    const quadraticPoints = (a, control, b, steps = 12) => Array.from({ length: steps }, (_, i) => {
+        const t = (i + 1) / steps, u = 1 - t;
+        return [u*u*a[0] + 2*u*t*control[0] + t*t*b[0],
+                u*u*a[1] + 2*u*t*control[1] + t*t*b[1]];
+    });
+    const hullOutline = [
+        [-106,-12], ...quadraticPoints([-106,-12],[-98,-39],[-57,-41]),
+        [56,-41], ...quadraticPoints([56,-41],[104,-39],[119,-8]),
+        [119,8], ...quadraticPoints([119,8],[103,39],[56,41]),
+        [-57,41], ...quadraticPoints([-57,41],[-99,38],[-106,12])
+    ];
+    const cockpitOutline = Array.from({ length: 48 }, (_, i) => {
+        const angle = i * Math.PI * 2 / 48, x = 62 * Math.cos(angle), y = 52 * Math.sin(angle);
+        return [-7 + x * Math.cos(-.04) - y * Math.sin(-.04),
+                -1 + x * Math.sin(-.04) + y * Math.cos(-.04)];
+    });
+    const submarineOutlines = [hullOutline, cockpitOutline,
+        [[-77,-34],[-88,-55],[-49,-42]], [[-77,34],[-88,55],[-49,42]]];
+    const pointInPolygon = (x, y, polygon) => {
+        let inside = false;
+        for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+            const [ax,ay] = polygon[j], [bx,by] = polygon[i];
+            if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+        }
+        return inside;
+    };
+    const segmentDistanceSquared = (x, y, ax, ay, bx, by) => {
+        const dx = bx - ax, dy = by - ay;
+        const t = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+        return (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2;
+    };
+    const circleTouchesPolygon = (x, y, radius, polygon) => {
+        if (pointInPolygon(x, y, polygon)) return true;
+        for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+            const [ax,ay] = polygon[j], [bx,by] = polygon[i];
+            if (segmentDistanceSquared(x, y, ax, ay, bx, by) <= radius * radius) return true;
+        }
+        return false;
+    };
+    const segmentsCross = (a, b, c, d) => {
+        const cross = (p,q,r) => (q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]);
+        return cross(a,b,c) * cross(a,b,d) < 0 && cross(c,d,a) * cross(c,d,b) < 0;
+    };
+    const polygonsTouch = (a, b) => {
+        if (pointInPolygon(a[0][0], a[0][1], b) || pointInPolygon(b[0][0], b[0][1], a)) return true;
+        for (let i = 0, j = a.length - 1; i < a.length; j = i++)
+            for (let k = 0, l = b.length - 1; k < b.length; l = k++)
+                if (segmentsCross(a[j], a[i], b[l], b[k])) return true;
+        return false;
+    };
+    const coralTouchesPolygon = (size, polygon) => {
+        const strokes = [
+            [[0,size], ...quadraticPoints([0,size],[-8,0],[-3,-size])]
+        ];
+        for (let i = 0; i < 4; i++) {
+            const side = i % 2 ? 1 : -1, y = size - i * size * .48;
+            const tip = [side * size * (.62 + (i % 3) * .12), y - 11];
+            strokes.push([[-3,y], ...quadraticPoints([-3,y],[tip[0]*.6,y-2],tip)]);
+            if (circleTouchesPolygon(tip[0], tip[1], 2.4, polygon)) return true;
+        }
+        for (const stroke of strokes) {
+            for (let i = 1; i < stroke.length; i++) {
+                const a = stroke[i-1], b = stroke[i];
+                if (circleTouchesPolygon(a[0],a[1],1.5,polygon) ||
+                    circleTouchesPolygon(b[0],b[1],1.5,polygon)) return true;
+                for (let k = 0, l = polygon.length - 1; k < polygon.length; l = k++)
+                    if (segmentsCross(a,b,polygon[l],polygon[k])) return true;
+            }
+        }
+        return false;
+    };
+
     class PikuDeepDive {
         constructor() {
             this.abort = new AbortController();
@@ -655,13 +728,23 @@
                 game.nextSpawn += gap * (.84 + this.random(game) * .34);
             }
 
-            const playerX = this.playerScreenX();
+            const scale = clamp(this.width / 470, .72, 1.04);
+            // Transform the painted outlines into each obstacle's local space.
+            // The same scale and bob are used by drawSubmarine.
+            const hullY = game.y + Math.sin(game.elapsed * 2.5) * 2.2;
             for (let i = game.objects.length - 1; i >= 0; i--) {
                 const object = game.objects[i];
                 if (object.x < game.worldX - 180) { game.objects.splice(i, 1); continue; }
+                const offsetX = game.worldX - object.x;
+                // Reject distant objects before the precise outline tests.
+                if (Math.abs(offsetX) > 145 * scale + object.radius) continue;
+                const localHull = submarineOutlines.map(outline =>
+                    outline.map(([x,y]) => [offsetX + x * scale, hullY - object.y + y * scale]));
                 if (object.kind === "research") {
                     const revealed = !object.hidden || object.revealedUntil >= game.elapsed;
-                    if (revealed && Math.hypot(object.x - game.worldX - playerX, object.y - game.y) < object.radius + 24) {
+                    const pulse = 1 + Math.sin(game.elapsed * 4 + object.phase) * .08;
+                    if (revealed && localHull.some(outline =>
+                        circleTouchesPolygon(0, 0, (object.radius + 3) * pulse, outline))) {
                         game.score += object.value;
                         if (game.score > game.best) { game.best = game.score; this.best = game.best; writeBest(game.best); }
                         game.mood = object.value === 100n ? "surprised" : "happy";
@@ -670,7 +753,9 @@
                         game.objects.splice(i, 1);
                         this.refreshHud(true);
                     }
-                } else if (game.invulnerable <= 0 && Math.hypot(object.x - game.worldX - playerX, game.y - object.y) < object.radius + 29) {
+                } else if (game.invulnerable <= 0 && localHull.some(outline =>
+                    object.kind === "rock" ? polygonsTouch(outline, object.vertices)
+                        : coralTouchesPolygon(object.radius, outline))) {
                     this.hitObstacle();
                     break;
                 }
@@ -730,7 +815,14 @@
             if (this.closed || !["playing", "failure"].includes(this.state)) return;
             const dt = this.lastFrameTime ? clamp((now - this.lastFrameTime) / 1000, 0, .05) : 0;
             this.lastFrameTime = now;
-            if (dt > 0) this.update(dt);
+            // Small simulation steps keep fast objects from crossing a hull
+            // between rendered frames, even when the display drops frames.
+            let remaining = dt;
+            while (remaining > 0) {
+                const step = Math.min(remaining, 1 / 120);
+                this.update(step);
+                remaining -= step;
+            }
             this.drawFrame();
             if (["playing", "failure"].includes(this.state)) this.animationFrame = window.requestAnimationFrame((time) => this.frame(time));
         }

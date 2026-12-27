@@ -1,0 +1,262 @@
+{
+  "cello:40": {
+    "path": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+    "note": 41,
+    "sha": "78f52c49ddc8a357657d92b05cd89f15beb6c717"
+  },
+  "viola:52": {
+    "path": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav",
+    "note": 53,
+    "sha": "e6b387021b4b98c926d737b2d451037aad087d0e"
+  },
+  "viola:55": {
+    "path": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+    "note": 57,
+    "sha": "b479361fe3bed076db011092b8d48bca54daf83f"
+  },
+  "violin:62": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+    "note": 60,
+    "sha": "1c8e05059b270f870342a03e19b93882d6dd1e1b"
+  },
+  "bassoon:47": {
+    "path": "Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav",
+    "note": 48,
+    "sha": "7778b0fa352d6466272f2e0a7b053ca38ac1e35f"
+  },
+  "violin:71": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+    "note": 71,
+    "sha": "598c11bd6fb25e33c599836428e03336ad5a5031"
+  },
+  "horn:59": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+    "note": 62,
+    "sha": "0d13acd769ecdfc234c416fe859a4eda9aac2f22"
+  },
+  "violin:67": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav",
+    "note": 67,
+    "sha": "c36674326c6d0b6ae8bf5d20b52b6ddd005719bb"
+  },
+  "violin:64": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+    "note": 64,
+    "sha": "2c33cc296b9b3654fd08fc9e9887042eabee738d"
+  },
+  "horn:64": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav",
+    "note": 65,
+    "sha": "3061198e82995900230e9ddde1138a076d8dca9f"
+  },
+  "cello:36": {
+    "path": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+    "note": 35,
+    "sha": "d6a4a2d1a688c6ccb4e1e1a56b878c9c93df468b"
+  },
+  "viola:48": {
+    "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav",
+    "note": 47,
+    "sha": "0f7bee6ccadc6e25a101cbd7be1c27ac6e896ea4"
+  },
+  "bassoon:43": {
+    "path": "Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav",
+    "note": 43,
+    "sha": "95a39a3c70c033e7167792f0e9d7f592a252044f"
+  },
+  "horn:67": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav",
+    "note": 65,
+    "sha": "3061198e82995900230e9ddde1138a076d8dca9f"
+  },
+  "violin:74": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+    "note": 74,
+    "sha": "804a72a49c07eed754e377b354f8e54a4805476d"
+  },
+  "horn:66": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav",
+    "note": 65,
+    "sha": "3061198e82995900230e9ddde1138a076d8dca9f"
+  },
+  "trombone:50": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_D3_v3_1.wav",
+    "note": 50,
+    "sha": "4318238f5cb2a847808f76063fca4c8a35855a43"
+  },
+  "cello:38": {
+    "path": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+    "note": 38,
+    "sha": "8076f809d4f6a8057f3835e12d22751a25e39252"
+  },
+  "trombone:57": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_G3_v2_1.wav",
+    "note": 55,
+    "sha": "635062308c738e2ae43cf9c00a354706d285fab9"
+  },
+  "viola:50": {
+    "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav",
+    "note": 50,
+    "sha": "2f6d74aa54f4f23889de311ff85d9f704fb600b9"
+  },
+  "viola:54": {
+    "path": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav",
+    "note": 53,
+    "sha": "e6b387021b4b98c926d737b2d451037aad087d0e"
+  },
+  "violin:69": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+    "note": 71,
+    "sha": "598c11bd6fb25e33c599836428e03336ad5a5031"
+  },
+  "violin:61": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+    "note": 60,
+    "sha": "1c8e05059b270f870342a03e19b93882d6dd1e1b"
+  },
+  "horn:62": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+    "note": 62,
+    "sha": "0d13acd769ecdfc234c416fe859a4eda9aac2f22"
+  },
+  "violin:66": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav",
+    "note": 67,
+    "sha": "c36674326c6d0b6ae8bf5d20b52b6ddd005719bb"
+  },
+  "trombone:54": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_F3_v3_1.wav",
+    "note": 53,
+    "sha": "7131eeddbca3dad0b703695ef36a907c08ea4599"
+  },
+  "trombone:47": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_A#2_v3_1.wav",
+    "note": 46,
+    "sha": "26fd4a28b99e7b83611bc798eeca6da126f3c183"
+  },
+  "cello:35": {
+    "path": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+    "note": 35,
+    "sha": "d6a4a2d1a688c6ccb4e1e1a56b878c9c93df468b"
+  },
+  "viola:47": {
+    "path": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav",
+    "note": 47,
+    "sha": "0f7bee6ccadc6e25a101cbd7be1c27ac6e896ea4"
+  },
+  "horn:63": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+    "note": 62,
+    "sha": "0d13acd769ecdfc234c416fe859a4eda9aac2f22"
+  },
+  "trombone:51": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_D#3_v3_1.wav",
+    "note": 51,
+    "sha": "ebfad529b7356deb3cd3d4d9a4b9dab0153e528c"
+  },
+  "violin:63": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+    "note": 64,
+    "sha": "2c33cc296b9b3654fd08fc9e9887042eabee738d"
+  },
+  "trumpet:71": {
+    "path": "Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v2_rr1.wav",
+    "note": 72,
+    "sha": "3647dd075a81747d559061dc15a0617e68c592da"
+  },
+  "trombone:52": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_D#3_v3_1.wav",
+    "note": 51,
+    "sha": "ebfad529b7356deb3cd3d4d9a4b9dab0153e528c"
+  },
+  "oboe:71": {
+    "path": "Woodwinds/Oboe/Sus/Oboe_Sus_A#4_v3_Main.wav",
+    "note": 70,
+    "sha": "d41287e7cd6043ce9081ff49dd03c6e4ddc6730d"
+  },
+  "violin:76": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+    "note": 74,
+    "sha": "804a72a49c07eed754e377b354f8e54a4805476d"
+  },
+  "trumpet:76": {
+    "path": "Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v2_rr1.wav",
+    "note": 72,
+    "sha": "3647dd075a81747d559061dc15a0617e68c592da"
+  },
+  "oboe:76": {
+    "path": "Woodwinds/Oboe/Sus/Oboe_Sus_F5_v3_Main.wav",
+    "note": 77,
+    "sha": "55038a3b147179cef644aa58b390160ed37dcee5"
+  },
+  "trombone:48": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_C3_v3_1.wav",
+    "note": 48,
+    "sha": "3339ee6c429d3fe8fe3878ac10abfefe2b55efeb"
+  },
+  "trombone:55": {
+    "path": "Brass/OldTrombone/Sustain/Trombone_Sustain_G3_v2_1.wav",
+    "note": 55,
+    "sha": "635062308c738e2ae43cf9c00a354706d285fab9"
+  },
+  "violin:72": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+    "note": 71,
+    "sha": "598c11bd6fb25e33c599836428e03336ad5a5031"
+  },
+  "horn:60": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+    "note": 62,
+    "sha": "0d13acd769ecdfc234c416fe859a4eda9aac2f22"
+  },
+  "trumpet:72": {
+    "path": "Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v2_rr1.wav",
+    "note": 72,
+    "sha": "3647dd075a81747d559061dc15a0617e68c592da"
+  },
+  "oboe:72": {
+    "path": "Woodwinds/Oboe/Sus/Oboe_Sus_A#4_v3_Main.wav",
+    "note": 70,
+    "sha": "d41287e7cd6043ce9081ff49dd03c6e4ddc6730d"
+  },
+  "trumpet:69": {
+    "path": "Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v2_rr1.wav",
+    "note": 69,
+    "sha": "b114ad315de41c67c290cf1fd94e6b7bbc30ba8e"
+  },
+  "horn:57": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+    "note": 62,
+    "sha": "0d13acd769ecdfc234c416fe859a4eda9aac2f22"
+  },
+  "oboe:69": {
+    "path": "Woodwinds/Oboe/Sus/Oboe_Sus_A#4_v3_Main.wav",
+    "note": 70,
+    "sha": "d41287e7cd6043ce9081ff49dd03c6e4ddc6730d"
+  },
+  "horn:68": {
+    "path": "Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav",
+    "note": 65,
+    "sha": "3061198e82995900230e9ddde1138a076d8dca9f"
+  },
+  "violin:75": {
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+    "note": 74,
+    "sha": "804a72a49c07eed754e377b354f8e54a4805476d"
+  },
+  "viola:56": {
+    "path": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+    "note": 57,
+    "sha": "b479361fe3bed076db011092b8d48bca54daf83f"
+  },
+  "timpani": {
+    "path": "Percussion/Timpani/Timpani3_Hit_v3_rr1_Sum.wav",
+    "note": 0,
+    "sha": "1996b4911a0c0a0d6f8ef7e5efd823fbcc7612ff"
+  },
+  "cymbal": {
+    "path": "VSCO 1 Percussion/varMetal/Cymbals/susp/susp_hit_softmall_roll2_cresc.wav",
+    "note": 0,
+    "sha": "36232dc58de4b92e8399133dc640ada927d4c64b"
+  }
+}

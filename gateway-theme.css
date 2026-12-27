@@ -1,4 +1,4 @@
-/* Black, purple and gold match the division websites. */
+/* Division colors on the gateway: blue, green and red. */
 .gateway-page {
     color-scheme: dark;
     --bg: #050505;
@@ -7,16 +7,19 @@
     --gold: #f2b600;
     --violet: #b783ff;
     --purple: #7100d8;
-    --line: rgba(183, 131, 255, .22);
+    --ocean: #ff6974;
+    --terrestrial: #52d878;
+    --space: #63a8ff;
+    --line: rgba(153, 169, 195, .22);
     --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
     font-family: var(--sans);
     background-color: var(--bg);
     background-image:
-        radial-gradient(ellipse 1000px 550px at 12% -10%, rgba(113,0,216,.23), transparent 65%),
-        radial-gradient(ellipse 900px 520px at 105% 110%, rgba(242,182,0,.08), transparent 65%),
-        linear-gradient(rgba(183,131,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(183,131,255,.045) 1px, transparent 1px);
+        radial-gradient(ellipse 1000px 550px at 12% -10%, rgba(220,55,65,.10), transparent 65%),
+        radial-gradient(ellipse 900px 520px at 105% 110%, rgba(45,107,220,.08), transparent 65%),
+        linear-gradient(rgba(153,169,195,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(153,169,195,.045) 1px, transparent 1px);
     background-size: auto, auto, 32px 32px, 32px 32px;
 }
 .console-shell {
@@ -62,7 +65,7 @@
 .console-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; }
 .console-heading { margin-bottom: 20px; }
 .console-label, .route-label {
-    color: var(--gold);
+    color: var(--ocean);
     font: 600 11px var(--mono);
     letter-spacing: .075em;
 }
@@ -74,7 +77,7 @@
 }
 .console-heading h1 em {
     font-style: normal;
-    background: linear-gradient(100deg, var(--violet), var(--gold));
+    background: linear-gradient(100deg, var(--ocean), var(--terrestrial) 52%, var(--space));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -90,16 +93,16 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 40px -24px rgba(0,0,0,.8);
 }
 .division-preview {
-    --preview-accent: var(--violet);
+    --preview-accent: var(--ocean);
     min-width: 0;
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--line);
-    background: linear-gradient(145deg, rgba(113,0,216,.12), transparent 55%), #0a080e;
+    background: linear-gradient(145deg, rgba(220,55,65,.12), transparent 55%), #0a080e;
 }
 .division-preview[data-preview="space"] {
-    --preview-accent: var(--gold);
-    background: linear-gradient(145deg, rgba(113,0,216,.15), transparent 55%), #0a080e;
+    --preview-accent: var(--space);
+    background: linear-gradient(145deg, rgba(45,107,220,.12), transparent 55%), #0a080e;
 }
 .preview-image { position: relative; flex: 1; min-height: 240px; overflow: hidden; }
 .preview-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -114,7 +117,7 @@
 .preview-title { color: var(--text); font: 650 19px var(--sans); letter-spacing: -.03em; }
 .division-list { display: flex; flex-direction: column; min-width: 0; padding: 9px; gap: 6px; }
 .route-link {
-    --route-accent: var(--violet);
+    --route-accent: var(--ocean);
     position: relative;
     display: flex;
     flex: 1;
@@ -128,16 +131,12 @@
     text-decoration: none;
     transition: background .18s, border-color .18s;
 }
-.route-link[data-division="space"] { --route-accent: var(--gold); }
-.route-link[data-division="land"] { --route-accent: #a0a6b2; }
-.division-preview[data-preview="land"] {
-    --preview-accent: #a0a6b2;
-    background: #0a0a0a;
+.route-link[data-division="space"] { --route-accent: var(--space); }
+.route-link[data-division="terrestrial"] { --route-accent: var(--terrestrial); }
+.division-preview[data-preview="terrestrial"] {
+    --preview-accent: var(--terrestrial);
+    background: linear-gradient(145deg, rgba(45,180,85,.12), transparent 55%), #0a080e;
 }
-.division-preview[data-preview="land"] .preview-image img,
-.route-link[data-division="land"] .route-thumb { filter: grayscale(1); }
-.route-link[data-division="land"] .route-copy strong,
-.route-link[data-division="land"] .route-description { color: #a0a6b2; }
 .route-link.is-previewed, .route-link:focus-visible {
     border-color: color-mix(in srgb, var(--route-accent) 32%, transparent);
     background: linear-gradient(120deg, color-mix(in srgb, var(--route-accent) 8%, transparent), rgba(255,255,255,.02));
@@ -154,7 +153,7 @@
     height: 30px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--route-accent) 32%, transparent);
     border-radius: 50%;
     color: var(--route-accent);
 }

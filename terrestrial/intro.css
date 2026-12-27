@@ -1,0 +1,508 @@
+/* Cinematic identity intro. All motion is scoped to this overlay. */
+html.intro-active,
+html.intro-active body {
+    overflow: hidden;
+    background: #000;
+}
+
+.cinematic-intro {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    place-items: center;
+    color: #f1f3f5;
+    background: #000;
+    isolation: isolate;
+}
+
+html.intro-active .cinematic-intro {
+    display: grid;
+    opacity: 1;
+}
+
+html.intro-active .site-frame,
+html.intro-active #back-to-top {
+    visibility: hidden;
+}
+
+.intro-shots {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.intro-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    overflow: visible;
+    transition: opacity 90ms linear;
+}
+
+.intro-scene.is-active {
+    opacity: 1;
+}
+
+.art-base {
+    fill: none;
+    color: #a577e2;
+    opacity: 0.68;
+}
+
+.graph-lines path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.graph-points circle {
+    stroke: #170c22;
+    stroke-width: 1.5;
+}
+
+.art-lit {
+    color: #dbbaff;
+    filter: drop-shadow(0 0 7px rgba(155, 66, 255, 0.48));
+}
+
+.art-lit .graph-lines path {
+    stroke-width: 2;
+}
+
+.art-lit .graph-points circle {
+    stroke: #f3eaff;
+    stroke-width: 0.9;
+}
+
+.graph-lines-back path {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.42;
+    stroke-width: 1.25;
+}
+
+.graph-links path {
+    fill: none;
+    stroke: #cfb2ff;
+    stroke-width: 1.4;
+    stroke-dasharray: 3 8;
+    opacity: 0.74;
+}
+
+.graph-lines-accent path {
+    fill: none;
+    stroke: #ffdc78;
+    stroke-width: 1.9;
+}
+
+.art-lit .graph-node-back {
+    opacity: 0.72;
+}
+
+.art-lit {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 66%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 66%, transparent 100%);
+    -webkit-mask-size: 34% 100%;
+    mask-size: 34% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: -48vw 0;
+    mask-position: -48vw 0;
+}
+
+.intro-scene.is-active .art-lit {
+    animation: intro-sweep-ltr 600ms cubic-bezier(.35, 0, .2, 1) both;
+}
+
+.intro-scene[data-direction="rtl"].is-active .art-lit {
+    animation-name: intro-sweep-rtl;
+}
+
+@keyframes intro-sweep-ltr {
+    from { -webkit-mask-position: -48vw 0; mask-position: -48vw 0; }
+    to { -webkit-mask-position: 148vw 0; mask-position: 148vw 0; }
+}
+
+@keyframes intro-sweep-rtl {
+    from { -webkit-mask-position: 148vw 0; mask-position: 148vw 0; }
+    to { -webkit-mask-position: -48vw 0; mask-position: -48vw 0; }
+}
+
+.intro-vignette {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center, transparent 18%, rgba(0, 0, 0, 0.48) 70%, #000 115%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 30%, transparent 68%, rgba(0, 0, 0, 0.55));
+}
+
+.intro-caption {
+    position: absolute;
+    z-index: 4;
+    left: clamp(1rem, 4vw, 3rem);
+    bottom: max(1.35rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    max-width: min(72vw, 34rem);
+    color: rgba(221, 233, 237, 0.83);
+    font-family: var(--font-mono, "Courier New", monospace);
+    font-size: clamp(0.56rem, 0.8vw, 0.7rem);
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 176ms ease, transform 240ms ease;
+    pointer-events: none;
+}
+
+.intro-caption.is-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.intro-caption-index {
+    flex: 0 0 auto;
+    color: #7bdcf7;
+    font-size: 0.9em;
+}
+
+.intro-caption-rule {
+    flex: 0 0 1px;
+    height: 1.05rem;
+    background: linear-gradient(180deg, rgba(183, 131, 255, 0.9), rgba(183, 131, 255, 0.18));
+}
+
+.intro-caption-title {
+    color: rgba(232, 240, 243, 0.84);
+}
+
+.intro-caption[data-shot="2"] .intro-caption-index,
+.intro-caption[data-shot="4"] .intro-caption-index {
+    color: #d27a82;
+}
+
+.intro-caption[data-shot="3"] .intro-caption-index {
+    color: #82c8ff;
+}
+
+.intro-convergence,
+.intro-lockup {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-convergence svg {
+    position: absolute;
+    left: calc(50% - var(--logo-diameter) / 2);
+    top: calc(50% - var(--logo-diameter) / 2);
+    width: var(--logo-diameter);
+    height: var(--logo-diameter);
+    overflow: visible;
+    fill: none;
+    filter: drop-shadow(0 0 8px rgba(242, 182, 0, 0.18));
+}
+
+.intro-convergence .emblem-graph path {
+    fill: none;
+    stroke: #f2b600;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.intro-convergence .emblem-nodes circle {
+    fill: #f6ba16;
+    stroke: #ffd75b;
+    stroke-width: 2;
+}
+
+.intro-convergence.is-active {
+    opacity: 1;
+    animation: convergence-out 4200ms ease-in-out both;
+}
+
+.intro-convergence.is-active svg {
+    animation: converge-form 4200ms cubic-bezier(.3, .7, .2, 1) both;
+}
+
+/* Keep the terrain emblem visible while the logo begins to emerge. */
+.intro-convergence.is-active.is-handing-off {
+    animation: terrain-crossfade 380ms ease-in-out both;
+}
+
+@keyframes terrain-crossfade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes converge-form {
+    0% { opacity: 0; }
+    12%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes convergence-out {
+    0%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.intro-convergence,
+.intro-lockup {
+    --logo-diameter: clamp(220px, 33vw, 390px);
+}
+
+.intro-lockup {
+    --tagline-width: clamp(176px, 26.4vw, 312px);
+    gap: 0.45rem;
+}
+
+.intro-lockup.is-active {
+    opacity: 1;
+    transition: opacity 380ms ease-in-out;
+}
+
+.intro-logo-mark {
+    position: relative;
+    width: var(--logo-diameter);
+    aspect-ratio: 1;
+    overflow: hidden;
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(1);
+    filter: brightness(0.62) contrast(1.08);
+}
+
+.intro-lockup.is-active .intro-logo-mark {
+    animation: emblem-emerge 1160ms cubic-bezier(.18, .72, .22, 1) both;
+}
+
+.intro-logo-mark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 50%;
+    clip-path: circle(49.5% at center);
+    filter: drop-shadow(0 0 20px rgba(155, 66, 255, 0.2));
+}
+
+.intro-logo-glint {
+    position: absolute;
+    inset: -18% -45%;
+    pointer-events: none;
+    background: linear-gradient(112deg,
+        transparent 45%,
+        rgba(155, 66, 255, 0.08) 48%,
+        rgba(232, 213, 255, 0.76) 50%,
+        rgba(241, 194, 104, 0.46) 52%,
+        transparent 56%);
+    opacity: 0;
+    transform: translateX(-58%);
+    mix-blend-mode: screen;
+}
+
+.intro-lockup.is-active .intro-logo-glint {
+    animation: emblem-reflection 1080ms cubic-bezier(.15, .65, .25, 1) 144ms both;
+}
+
+@keyframes emblem-emerge {
+    0% { opacity: 0.28; clip-path: circle(0% at 50% 50%); transform: scale(1); filter: brightness(0.48) contrast(1.12); }
+    58% { opacity: 0.95; clip-path: circle(58% at 50% 50%); transform: scale(1); filter: brightness(1.42) contrast(1.08); }
+    100% { opacity: 1; clip-path: circle(72% at 50% 50%); transform: scale(1); filter: brightness(1) contrast(1.04); }
+}
+
+@keyframes emblem-reflection {
+    0% { opacity: 0; transform: translateX(-58%); }
+    28% { opacity: 0.95; }
+    78% { opacity: 0.72; }
+    100% { opacity: 0; transform: translateX(58%); }
+}
+
+.intro-tagline {
+    width: calc(var(--logo-diameter) * 0.8);
+    max-width: 90vw;
+    margin: 0.15rem 0 0;
+    color: #a34fff;
+    font-family: "Noto Sans Devanagari", Mangal, sans-serif;
+    font-size: calc(var(--logo-diameter) * 0.075);
+    letter-spacing: 0;
+    line-height: 1.6;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(7px);
+    transition: opacity 520ms ease, transform 640ms ease;
+}
+
+.intro-lockup.is-active .intro-tagline {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 736ms;
+}
+
+.intro-tagline span {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.intro-sound {
+    position: absolute;
+    z-index: 5;
+    top: max(1.15rem, env(safe-area-inset-top));
+    right: max(1.25rem, env(safe-area-inset-right));
+    min-height: 42px;
+    padding: .5rem .85rem;
+    border: 1px solid rgba(177, 144, 221, .35);
+    border-radius: 2px;
+    color: #d8c7ed;
+    background: rgba(12, 8, 20, .8);
+    font: .7rem var(--font-mono, monospace);
+    cursor: pointer;
+}
+.intro-sound:hover, .intro-sound:focus-visible {
+    color: #ffd75b;
+    border-color: #ffd75b;
+}
+.intro-sound:disabled { cursor: default; opacity: .6; }
+
+.intro-skip {
+    position: absolute;
+    z-index: 5;
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: max(1.15rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 42px;
+    padding: 0.5rem 0.85rem;
+    color: rgba(223, 237, 241, 0.75);
+    border: 1px solid rgba(183, 131, 255, 0.28);
+    border-radius: 2px;
+    background: rgba(12, 5, 20, 0.72);
+    font: 0.72rem/1 var(--font-mono, "Courier New", monospace);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+    color: #fff;
+    border-color: rgba(183, 131, 255, 0.78);
+    background: rgba(32, 12, 52, 0.9);
+}
+
+html.intro-fading .cinematic-intro {
+    opacity: 0;
+    transition: opacity 720ms ease;
+}
+
+html.intro-fading .site-frame,
+html.intro-fading #back-to-top {
+    visibility: visible;
+}
+
+html.intro-fading .site-frame {
+    animation: site-emerge 720ms ease both;
+}
+
+@keyframes site-emerge {
+    from { opacity: 0.35; filter: brightness(0.7); }
+    to { opacity: 1; filter: brightness(1); }
+}
+
+html.intro-fading .intro-skip {
+    opacity: 0;
+    transition: opacity 240ms ease;
+}
+
+/* During the automatic exit, carry the splash emblem into its header position. */
+.intro-flight-logo {
+    position: fixed;
+    z-index: 1201;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    transform-origin: top left;
+    will-change: left, top, width, height;
+}
+
+.intro-flight-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: contain;
+    clip-path: circle(49.5% at center);
+}
+
+html.intro-handoff .cinematic-intro {
+    opacity: 0;
+    transition: opacity 720ms ease;
+}
+
+html.intro-handoff .intro-lockup,
+html.intro-handoff .intro-caption {
+    opacity: 0;
+    transition: opacity 360ms ease;
+}
+
+html.intro-handoff .brand-logo {
+    opacity: 0;
+}
+
+html.intro-handoff .site-frame {
+    animation: site-handoff-emerge 1120ms ease both;
+}
+
+@keyframes site-handoff-emerge {
+    from { opacity: 0; filter: blur(5px) brightness(0.68); }
+    72% { opacity: 0.82; filter: blur(1px) brightness(0.9); }
+    to { opacity: 1; filter: blur(0) brightness(1); }
+}
+
+@media (max-width: 600px) {
+    .intro-convergence, .intro-lockup { --logo-diameter: min(74vw, 300px); }
+    .intro-lockup { --tagline-width: min(59.2vw, 240px); }
+    .intro-logo-mark { width: var(--logo-diameter); }
+    .intro-caption { left: 0.85rem; bottom: max(1.2rem, env(safe-area-inset-bottom)); max-width: 68vw; gap: 0.5rem; font-size: 0.54rem; letter-spacing: 0.08em; }
+    .art-lit { stroke-width: 3.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.intro-active .cinematic-intro { display: none; }
+    .intro-flight-logo { display: none; }
+}
+
+/* Trace the elevation lines and peacock mark before the seal appears. */
+.intro-convergence.is-active .terrain-emblem-lines path {
+    stroke-dasharray: 1;
+    animation: terrain-trace 1500ms cubic-bezier(.25, .65, .25, 1) both;
+}
+@keyframes terrain-trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}

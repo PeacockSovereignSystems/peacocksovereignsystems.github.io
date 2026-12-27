@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Peacock Terrestrial Empire emblem">
+  <defs>
+    <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#ffe477"/><stop offset=".5" stop-color="#d99b19"/><stop offset="1" stop-color="#ffd75b"/></linearGradient>
+    <linearGradient id="band" x2="1" y2="1"><stop stop-color="#46008d"/><stop offset=".45" stop-color="#26004d"/><stop offset=".8" stop-color="#43008c"/><stop offset="1" stop-color="#22003f"/></linearGradient>
+    <radialGradient id="node" cx="30%" cy="25%" r="80%"><stop stop-color="#ffe573"/><stop offset=".55" stop-color="#f2b600"/><stop offset="1" stop-color="#9b6600"/></radialGradient>
+    <path id="wordarc" d="M24 200 A176 176 0 0 0 376 200"/>
+  </defs>
+  <circle cx="200" cy="200" r="198" fill="#050505" stroke="url(#rim)" stroke-width="2.5"/>
+  <circle cx="200" cy="200" r="194" fill="url(#band)" stroke="#9b6600" stroke-width="1"/>
+  <circle cx="200" cy="200" r="164" fill="#050505" stroke="url(#rim)" stroke-width="1.6"/>
+  <g class="terrain-emblem-lines">
+    <g fill="none" stroke="#f2b600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M200 68v62 M142 89l39 85 M258 89l-39 85 M102 135l73 51 M298 135l-73 51 M88 193l86 10 M312 193l-86 10"/>
+      <path pathLength="1" d="M188 151l12 27 12-27 M200 145v33 M187 178h26l-13 28z M200 206v129 M183 335h34"/>
+    </g>
+    <g fill="url(#node)">
+      <circle cx="200" cy="68" r="7.5"/><circle cx="142" cy="89" r="7.5"/><circle cx="258" cy="89" r="7.5"/>
+      <circle cx="102" cy="135" r="7.5"/><circle cx="298" cy="135" r="7.5"/><circle cx="88" cy="193" r="7.5"/><circle cx="312" cy="193" r="7.5"/>
+      <circle cx="188" cy="151" r="4.2"/><circle cx="200" cy="145" r="4.8"/><circle cx="212" cy="151" r="4.2"/>
+    </g>
+  </g>
+  <g fill="url(#node)"><circle cx="18" cy="200" r="6"/><circle cx="382" cy="200" r="6"/></g>
+  <text fill="url(#rim)" font-family="Trebuchet MS, Verdana, sans-serif" font-size="19" font-weight="700" letter-spacing="3">
+    <textPath href="#wordarc" startOffset="50%" text-anchor="middle">PEACOCK TERRESTRIAL EMPIRE</textPath>
+  </text>
+</svg>
