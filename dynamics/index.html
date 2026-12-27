@@ -1,0 +1,1560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Peacock Dynamics develops simulation tools and control methods for underwater vehicles. Our research covers UUV navigation, team coordination, and operation with limited communication."
+    >
+
+    <meta name="theme-color" content="#050505">
+    <meta name="pd-contact-email" content="lightfallpriest@gmail.com">
+
+    <title>Peacock Dynamics | UUV Autonomy Research</title>
+
+    <style>
+        html.intro-active,
+        html.intro-active body { overflow: hidden; background: #000; }
+        html.intro-active .site-frame,
+        html.intro-active #back-to-top { visibility: hidden; }
+        html.intro-active .cinematic-intro {
+            position: fixed;
+            z-index: 1100;
+            inset: 0;
+            display: grid;
+            overflow: hidden;
+            place-items: center;
+            color: #f1f3f5;
+            background: #000;
+        }
+    </style>
+
+    <script>
+        (() => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const root = document.documentElement;
+            root.classList.add("intro-active");
+            window.__pdIntroFailsafe = window.setTimeout(() => {
+                root.classList.remove("intro-active");
+                document.querySelector("#cinematic-intro")?.setAttribute("aria-hidden", "true");
+                const site = document.querySelector(".site-frame");
+                if (site) site.inert = false;
+                document.body?.style.removeProperty("overflow");
+                window.dispatchEvent(new Event("pd-intro-dismissed"));
+            }, 9800);
+        })();
+    </script>
+
+    <link rel="icon" type="image/png" href="assets/logo/icon_dark.png">
+    <link rel="stylesheet" href="style.css?v=20261113-5">
+    <link rel="stylesheet" href="intro.css?v=pss-water-intro-1">
+
+    <script src="script.js?v=pss-water-intro-1" defer></script>
+    <script src="intro.js?v=pss-restored-1" defer></script>
+    <script src="piku-launcher.js?v=pss-piku-name-1" defer></script>
+
+<style>
+        .division-select-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            min-height: 42px;
+            padding: .5rem .7rem;
+            border: 1px solid var(--gold-border, #866c40);
+            color: var(--gold-text, #e6c78b);
+            background: rgba(0, 0, 0, .72);
+            font: 600 .66rem var(--font-mono, monospace);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .division-select-link:hover { border-color: var(--gold-bright, #e6c78b); color: #fff; }
+        .division-select-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        @media (max-width: 600px) {
+            .header-controls { display: grid; grid-template-columns: auto auto; }
+            .division-select-link { grid-column: 1 / -1; min-height: 32px; padding: .3rem .45rem; font-size: .6rem; }
+        }
+        .pss-return { margin: 1.25rem 0; }
+        .pss-return a { color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+        .pss-return a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    </style>
+</head>
+
+<body>
+    <section class="cinematic-intro" id="cinematic-intro" aria-label="Peacock Dynamics introduction" aria-hidden="true">
+        <div class="intro-shots" aria-hidden="true">
+            <svg class="intro-scene" data-scene="1" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="2" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="3" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="4" viewBox="0 0 1200 675" role="presentation"></svg>
+            <svg class="intro-scene" data-scene="5" viewBox="0 0 1200 675" role="presentation"></svg>
+        </div>
+        <div class="intro-caption" aria-hidden="true">
+            <span class="intro-caption-index"></span>
+            <span class="intro-caption-rule"></span>
+            <span class="intro-caption-title"></span>
+        </div>
+        <div class="intro-vignette" aria-hidden="true"></div>
+        <div class="intro-convergence" aria-hidden="true">
+            <svg viewBox="34 35 192 193" role="presentation">
+                <g class="emblem-graph">
+                    <path d="M130 45V85 M91 57 118 111 M169 57 142 111 M63 87 112 122 M197 87 148 122 M54 126 112 132 M206 126 148 132"/>
+                    <path d="M130 92V117 M122 97 125 117 M138 97 135 117 M120 117H140L130 138Z M130 138V218 M119 218H141"/>
+                </g>
+                <g class="emblem-nodes">
+                    <circle cx="130" cy="45" r="5"/>
+                    <circle cx="91" cy="57" r="5"/><circle cx="169" cy="57" r="5"/>
+                    <circle cx="63" cy="87" r="5"/><circle cx="197" cy="87" r="5"/>
+                    <circle cx="54" cy="126" r="5"/><circle cx="206" cy="126" r="5"/>
+                    <circle cx="122" cy="97" r="3.4"/><circle cx="130" cy="92" r="4.2"/><circle cx="138" cy="97" r="3.4"/>
+                </g>
+            </svg>
+        </div>
+        <div class="intro-lockup" aria-hidden="true">
+            <div class="intro-logo-mark">
+                <img src="assets/logo/dark_full.png" alt="">
+                <span class="intro-logo-glint"></span>
+            </div>
+            <p class="intro-tagline">संप्रभुता • एकत्व • नियंत्रण</p>
+        </div>
+        <audio id="intro-music" autoplay preload="auto">
+            <source src="assets/audio/orbital-fanfare.mp3?v=17" type="audio/mpeg">
+            <source src="assets/audio/orbital-fanfare.wav?v=1" type="audio/wav">
+        </audio>
+        <script>
+            (() => {
+                const music = document.getElementById("intro-music");
+                if (!document.documentElement.classList.contains("intro-active")) {
+                    music.autoplay = false;
+                    music.pause();
+                    return;
+                }
+                music.volume = .62;
+                music.play()?.catch(() => {
+                    // The browser may require a user gesture for audible playback.
+                });
+            })();
+        </script>
+        <button class="intro-sound" type="button" id="intro-sound" aria-label="Intro sound" aria-pressed="true">Disable audio</button>
+        <button class="intro-skip" type="button" id="intro-skip">Skip intro <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div class="site-frame">
+
+        <!-- =========================================================
+             HEADER
+             ========================================================= -->
+
+        <header class="site-header" id="top">
+
+            <div class="header-backdrop" aria-hidden="true">
+                <span class="header-glow header-glow-left"></span>
+                <span class="header-glow header-glow-center"></span>
+                <span class="header-glow header-glow-right"></span>
+            </div>
+
+            <div class="brand-lockup">
+
+                <div class="brand-primary-row">
+
+                    <div class="brand-logo-shell">
+                        <!--
+                            Replace or retain:
+                            assets/logo/dark_full.png
+                        -->
+                        <img
+                            class="brand-logo"
+                            src="assets/logo/dark_full.png"
+                            alt="Peacock Dynamics emblem"
+                            data-fallback-image
+                        >
+
+                        <span class="brand-logo-fallback" aria-hidden="true">
+                            PD
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <a class="division-select-link" href="../index.html#division-selection" aria-label="Return to division selection">
+                    <span aria-hidden="true">←</span> Division selection
+                </a>
+                <button class="piku-header-button" type="button" data-meet-piku aria-haspopup="dialog">
+                    <img src="assets/icons/piku.svg?v=20261112-2" alt="" aria-hidden="true">
+                    <span>Meet Piku</span>
+                </button>
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-navigation"
+                >
+                    <span class="menu-toggle-label">MENU</span>
+
+                    <span class="menu-toggle-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- =========================================================
+             MAIN PAGE GRID
+             ========================================================= -->
+
+        <div class="page-grid">
+
+            <!-- =====================================================
+                 SIDEBAR NAVIGATION
+                 ===================================================== -->
+
+            <div class="sidebar-rail">
+            <aside
+                class="sidebar"
+                id="site-navigation"
+                aria-label="Primary navigation"
+            >
+                <div class="sidebar-heading">
+                    MENU
+                </div>
+
+                <nav class="sidebar-nav">
+
+                    <div class="nav-group">
+                        <a
+                            class="nav-link is-active"
+                            href="#mission"
+                            data-nav-link
+                        >
+                            <span class="nav-symbol" aria-hidden="true">
+                                <img src="assets/icons/mission.svg" alt="">
+                            </span>
+
+                            <span class="nav-copy">
+                                <strong>Current Mission</strong>
+                                <small>What we are building</small>
+                            </span>
+                        </a>
+
+                        <a
+                            class="nav-link"
+                            href="#latest-work"
+                            data-nav-link
+                        >
+                            <span class="nav-symbol" aria-hidden="true">
+                                <img src="assets/icons/latest-work.svg" alt="">
+                            </span>
+
+                            <span class="nav-copy">
+                                <strong>Research</strong>
+                                <small>Research in progress</small>
+                            </span>
+                        </a>
+
+                        <a class="nav-link" href="#products" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true">
+                                <img src="assets/icons/products.svg" alt="">
+                            </span>
+                            <span class="nav-copy">
+                                <strong>Our Products</strong>
+                                <small>UUV simulation environments</small>
+                            </span>
+                        </a>
+
+                        <a class="nav-link" href="#research-partnerships" data-nav-link>
+                            <span class="nav-symbol" aria-hidden="true">
+                                <img src="assets/icons/partnerships.svg" alt="">
+                            </span>
+                            <span class="nav-copy">
+                                <strong>Research Partnerships</strong>
+                                <small>Technical engagement</small>
+                            </span>
+                        </a>
+
+                        <a
+                            class="nav-link"
+                            href="#lineage"
+                            data-nav-link
+                        >
+                            <span class="nav-symbol" aria-hidden="true">
+                                <img src="assets/icons/technology.svg" alt="">
+                            </span>
+
+                            <span class="nav-copy">
+                                <strong>Research Background</strong>
+                                <small>Earlier robotics studies</small>
+                            </span>
+                        </a>
+
+                        
+                    </div>
+
+                    <div class="nav-divider"></div>
+
+                    <div class="nav-group">
+                        
+
+                        <a
+                            class="nav-link"
+                            href="#team"
+                            data-nav-link
+                        >
+                            <span class="nav-symbol" aria-hidden="true">
+                                <img src="assets/icons/team.svg" alt="">
+                            </span>
+
+                            <span class="nav-copy">
+                                <strong>Founders</strong>
+                            </span>
+                        </a>
+
+<a
+                            class="nav-link"
+                            href="#questions"
+                            data-nav-link
+                        >
+                            <span class="nav-symbol" aria-hidden="true">
+                                <img src="assets/icons/questions.svg" alt="">
+                            </span>
+
+<span class="nav-copy">
+    <strong>Research Questions</strong>
+    <small>Questions shaping our work</small>
+</span>
+
+                        </a>
+                       
+                    </div>
+
+                    <div class="nav-divider"></div>
+
+                    <div class="sidebar-research-details">
+                        <div class="sidebar-status">
+                            <div>
+                                <strong>RESEARCH FOCUS</strong>
+                                <span>MARINE AUTONOMY</span>
+                                <span>SWARM ROBOTICS</span>
+                                <span>DISTRIBUTED EXPLORATION</span>
+                                <span>COMMUNICATION-AWARE AUTONOMY</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-status">
+                            <div>
+                                <strong>CURRENT RESEARCH</strong>
+                                <span>(01) MICROTRENCH-2D</span>
+                                <span>(02) MULTIUUV-LINK</span>
+                                <span>(03) AMBU-PARIKSHAN 1.0</span>
+                                <span>(04) UUV-CONTROL-BENCHMARK</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-status">
+                            <div>
+                                <strong>DEVELOPMENT PATH</strong>
+                                <span>SIMULATION &amp; CONTROL</span>
+                                <span>SYSTEM INTEGRATION NEXT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-divider"></div>
+
+                    <div class="nav-group nav-group-compact">
+                        <a class="small-nav-link" href="../index.html#division-selection">
+                            ← Division selection
+                        </a>
+
+                        <a class="small-nav-link" href="#contact">
+                            Contact
+                        </a>
+
+                        <a
+                            class="small-nav-link small-nav-link-icon"
+                            href="https://github.com/PeacockSovereignSystems"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img
+                                class="small-nav-leading-icon"
+                                src="assets/icons/github.svg"
+                                alt=""
+                                aria-hidden="true"
+                            >
+
+                            <span>GitHub Organization</span>
+
+                            <img
+                                class="small-nav-external-icon"
+                                src="assets/icons/external-link.svg"
+                                alt=""
+                                aria-hidden="true"
+                            >
+                        </a>
+
+                        <a class="small-nav-link" href="#top">
+                            Return to Top
+                        </a>
+                    </div>
+
+                </nav>
+
+                <div class="sidebar-status">
+                    <span class="status-light" aria-hidden="true"></span>
+
+                    <div>
+                        <strong>CURRENT STATUS</strong>
+                        <span>UUV AUTONOMY RESEARCH</span>
+                    </div>
+                </div>
+
+            </aside>
+            </div>
+
+
+            <!-- =====================================================
+                 MAIN CONTENT
+                 ===================================================== -->
+
+            <main id="main-content">
+
+                <!-- =================================================
+                     CURRENT MISSION
+                     ================================================= -->
+
+                <section
+                    class="content-section hero-section reveal"
+                    id="mission"
+                    data-section
+                >
+                    <div class="section-rule"></div>
+
+                    <div class="hero-heading-row">
+                        <div>
+                            <p class="section-kicker">
+                                RESEARCH PROGRAM
+                            </p>
+
+                            <h1>
+                                Multi-Agent Intelligence for the Deep.
+                            </h1>
+                        </div>
+
+                        <div class="mission-status">
+                            <span class="mission-status-label">
+                                RESEARCH AREA
+                            </span>
+
+                            <strong>
+                                UUV AUTONOMY
+                            </strong>
+
+                            <span class="mission-status-label">
+                                CURRENT PHASE
+                            </span>
+
+                            <strong>
+                                ALGORITHM DEVELOPMENT
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="hero-grid">
+
+                        <div class="hero-copy">
+
+                            <p class="lead-copy">
+                                Peacock Dynamics is an independent robotics research group developing autonomy for underwater vehicles. We build control algorithms and simulation tools for UUVs that need to plan surveys, divide tasks, and coordinate when sensing or communication is limited.
+                            </p>
+
+                            <p>
+                                Our current work covers survey planning, task allocation, and vehicle control in simulation. We measure coverage, repeated travel, and vehicle separation. Next, we plan to integrate these methods with vehicle systems and evaluate them in controlled trials. Seabed mapping and environmental monitoring are target applications.
+                            </p>
+
+                            <div class="hero-actions">
+                                <a class="primary-button" href="#lineage">
+                                    Explore Our Research
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mission-facts">
+
+    <article class="fact-cell">
+        <span class="fact-number">01</span>
+        <strong>MARINE SURVEYS</strong>
+        <p>
+            Planning methods for UUV teams to map the seabed and monitor
+            environmental conditions.
+        </p>
+    </article>
+
+    <article class="fact-cell">
+        <span class="fact-number">02</span>
+        <strong>UUV COORDINATION</strong>
+        <p>
+            Task allocation and motion planning for teams operating with
+            limited communication.
+        </p>
+    </article>
+
+    <article class="fact-cell">
+        <span class="fact-number">03</span>
+        <strong>SIMULATION &amp; CONTROL</strong>
+        <p>
+            Simulation environments to test vehicle dynamics and control
+            before system integration.
+        </p>
+    </article>
+
+</div>
+
+                    <div class="section-rule section-rule-bottom"></div>
+                </section>
+
+
+                <!-- =================================================
+                     LATEST WORK
+                     ================================================= -->
+
+                <section
+                    class="content-section reveal"
+                    id="latest-work"
+                    data-section
+                >
+                    <header class="section-header">
+
+                        <div>
+                            <p class="section-kicker">
+                                RESEARCH IN PROGRESS
+                            </p>
+
+                            <h2>
+                                Research in UUV autonomy
+                            </h2>
+                        </div>
+
+                    </header>
+
+                    <p class="section-introduction">
+                        We’re building simulation software and control methods for teams of underwater vehicles. Current studies examine disturbance response, local search, and cooperation over limited-range links.
+                    </p>
+
+
+                    <!-- Ambu-Parikshan 1.0 -->
+
+                    <article class="capability-row reveal" id="ambu-parikshan-work">
+                        <div class="capability-media">
+                            <img
+                                src="assets/images/animations/ambu_parikshan_demo.gif"
+                                alt="Ambu-Parikshan 1.0 interactive 3D underwater vehicle simulator"
+                                loading="lazy"
+                                data-fallback-image
+                            >
+                            <div class="project-media-fallback">
+                                <span class="capability-number">AMBU-PARIKSHAN 1.0</span>
+                                <strong>UUV simulation</strong>
+                            </div>
+                        </div>
+                        <div class="capability-copy">
+                            <span class="capability-number">AMBU-PARIKSHAN 1.0</span>
+                            <h3>Testing UUV dynamics and control.</h3>
+                            <p>
+                                We use Ambu-Parikshan 1.0 to test UUV dynamics, sensing, and
+                                control under repeatable conditions. HydroLab-3D models 6-DOF
+                                motion and currents. It supports single- and
+                                multi-vehicle runs, including headless runs and an optional viewer.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://github.com/PeacockSovereignSystems/Ambu-Parikshan"
+                                   target="_blank" rel="noopener noreferrer"
+                                   aria-label="Open the Ambu-Parikshan 1.0 repository on GitHub">Source code</a>
+                                <a href="#products">Simulator details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- UUV-Control-Benchmark -->
+
+                    <article class="capability-row capability-row-reverse reveal">
+                        <div class="capability-media">
+                            <img
+                                src="assets/images/animations/uuv_control_benchmark_demo.gif"
+                                alt="Simulation comparing depth-and-pitch controllers under disturbances"
+                                loading="lazy"
+                                data-fallback-image
+                            >
+                            <div class="project-media-fallback">
+                                <span class="capability-number">UUV-CONTROL-BENCHMARK</span>
+                                <strong>Depth and pitch control</strong>
+                            </div>
+                        </div>
+                        <div class="capability-copy">
+                            <span class="capability-number">UUV-CONTROL-BENCHMARK</span>
+                            <h3>Comparing depth and pitch controllers.</h3>
+                            <p>
+                                We use UUV-Control-Benchmark’s nonlinear depth-and-pitch model to
+                                compare LQR, PPO, and residual control under external forces,
+                                persistent bias, and model mismatch. This gives us a controlled
+                                way to compare responses across those conditions.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://github.com/PeacockSovereignSystems/UUV-Control-Benchmark"
+                                   target="_blank" rel="noopener noreferrer"
+                                   aria-label="Open the UUV-Control-Benchmark repository on GitHub">Source code</a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- MicroTrench-2D -->
+
+                    <article class="capability-row reveal">
+
+                        <div class="capability-media">
+                            <img
+                                src="assets/images/animations/microtrench_2d_demo.png"
+                                alt="MicroTrench-2D global seabed view and local UUV field-of-view simulation"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="capability-copy">
+
+                            <span class="capability-number">
+                                MICROTRENCH-2D
+                            </span>
+
+                            <h3>
+                                Testing local exploration and resource search.
+                            </h3>
+
+                            <p>
+                                MicroTrench-2D is a CPU-only simulation for testing local search
+                                and coverage methods. Each vehicle acts on local observations and
+                                records the resources it finds; it cannot access the full world
+                                state. Hydrodynamics, vehicle dynamics, and sensor physics are
+                                excluded so we can study search behavior separately. Multi-UUV
+                                behavior remains future work for this simulator.
+                            </p>
+
+                            <div class="project-links">
+                                <a
+                                    href="https://github.com/PeacockSovereignSystems/MicroTrench-2D"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Open the MicroTrench-2D repository on GitHub"
+                                >
+                                    Source code
+                                </a>
+                                <a href="#products">Simulator details</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- MultiUUV-Link -->
+
+                    <article class="capability-row capability-row-reverse reveal">
+
+                        <div class="capability-media">
+                            <img
+                                src="assets/images/animations/multiuuv_hybrid_mission_prototype.gif"
+                                alt="Simulation of four UUV agents exploring with range-limited communication"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="capability-copy">
+
+                            <span class="capability-number">
+                                MULTIUUV-LINK
+                            </span>
+
+                            <h3>
+                                Testing cooperation over limited-range links.
+                            </h3>
+
+                            <p>
+                                MultiUUV-Link is a simulation study with four UUV agents. Each
+                                works from local observations and private memory, with messages
+                                limited by range. The agents divide exploration frontiers, update
+                                routes, predict collisions, and reassign work when one loses
+                                contact. In the canonical Hybrid benchmark, mean final coverage
+                                was 98.63% and mean redundancy was 0.2337. In a fault-recovery
+                                run, the agents found all 10 resources and maintained at least
+                                131.52 px separation against a 128 px minimum. These are
+                                simulation results.
+                            </p>
+
+                            <div class="project-links">
+                                <a
+                                    href="https://github.com/PeacockSovereignSystems/MultiUUV-Link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Open the MultiUUV-Link repository on GitHub"
+                                >
+                                    Source code
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     OUR PRODUCTS
+                     ================================================= -->
+
+                <section class="content-section reveal" id="products" data-section>
+                    <header class="section-header">
+                        <div>
+                            <p class="section-kicker">OUR PRODUCTS</p>
+                            <h2>Simulation for UUV autonomy research</h2>
+                        </div>
+                    </header>
+                    <p class="section-introduction">
+                        We use MicroTrench-2D to test local search and coverage methods, and
+                        Ambu-Parikshan 1.0 to study UUV dynamics, sensing, and control in 3D.
+                    </p>
+                    <p class="product-access">
+                        Both simulators are available free under the Peacock Dynamics
+                        License, subject to approval. Email a short description of your
+                        research to:
+                        <a href="#" data-contact-link data-contact-label></a>.
+                    </p>
+                    <div class="products-grid">
+                        <article class="product-card">
+                            <span class="capability-number">LOCAL SEARCH &amp; COVERAGE</span>
+                            <h3>MicroTrench-2D</h3>
+                            <p>
+                                A CPU-only simulation for search and coverage with local
+                                observations and persistent resource records. It runs in Python
+                                without a separate simulator. Vehicle and sensor physics are
+                                not modeled.
+                            </p>
+                            <details class="product-architecture">
+                                <summary>TECHNICAL ARCHITECTURE</summary>
+                                <div class="product-architecture-panel">
+                                    <svg class="product-architecture-svg product-architecture-svg-desktop" viewBox="0 0 1000 360" role="img" aria-label="MicroTrench-2D flow: a static seabed image passes through the map loader into the MicroUUV2D core. The core supplies resource state and local observations to rendering and the interactive viewer; keyboard input returns to the core.">
+                                        <defs><marker id="micro-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker></defs>
+                                        <g class="architecture-block">
+                                            <rect x="35" y="48" width="200" height="64" />
+                                            <text x="135" y="76" class="architecture-label"><tspan x="135">Static seabed</tspan><tspan x="135" dy="20">image</tspan></text>
+                                            <rect x="300" y="48" width="200" height="64" />
+                                            <text x="400" y="76" class="architecture-label"><tspan x="400">io.py</tspan><tspan x="400" dy="20">map loader</tspan></text>
+                                            <rect x="590" y="48" width="200" height="64" class="architecture-core-block" />
+                                            <text x="690" y="76" class="architecture-label"><tspan x="690">core.py</tspan><tspan x="690" dy="20">MicroUUV2D</tspan></text>
+                                            <rect x="65" y="172" width="200" height="64" />
+                                            <text x="165" y="198" class="architecture-label"><tspan x="165">resources.py</tspan><tspan x="165" dy="20">resource state</tspan></text>
+                                            <rect x="350" y="172" width="200" height="64" />
+                                            <text x="450" y="198" class="architecture-label"><tspan x="450">Observation</tspan><tspan x="450" dy="20">local FOV crop</tspan></text>
+                                            <rect x="655" y="172" width="200" height="64" />
+                                            <text x="755" y="198" class="architecture-label"><tspan x="755">render.py</tspan><tspan x="755" dy="20">visualization</tspan></text>
+                                            <rect x="655" y="270" width="200" height="64" />
+                                            <text x="755" y="295" class="architecture-label"><tspan x="755">viewer.py</tspan><tspan x="755" dy="19">OpenCV · keyboard</tspan></text>
+                                        </g>
+                                        <g class="architecture-flow">
+                                            <path d="M235 80 H300" marker-end="url(#micro-arrow)" /><path d="M500 80 H590" marker-end="url(#micro-arrow)" />
+                                            <path d="M690 112 V135 H165 V172" marker-end="url(#micro-arrow)" /><path d="M690 135 V148 H450 V172" marker-end="url(#micro-arrow)" />
+                                            <path d="M265 204 V250 H630 V218 H655" marker-end="url(#micro-arrow)" /><path d="M550 204 H655" marker-end="url(#micro-arrow)" />
+                                            <path d="M755 236 V270" marker-end="url(#micro-arrow)" /><path d="M855 302 H960 V80 H790" marker-end="url(#micro-arrow)" />
+                                        </g>
+                                    </svg>
+                                    <svg class="product-architecture-svg product-architecture-svg-mobile" viewBox="0 0 420 640" role="img" aria-label="MicroTrench-2D flow: seabed image to map loader to simulator core; the core branches to resource state and local observations, which feed rendering and the viewer. Keyboard input returns to the core.">
+                                        <defs><marker id="micro-mobile-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker></defs>
+                                        <g class="architecture-block">
+                                            <rect x="70" y="20" width="280" height="48" /><text x="210" y="49" class="architecture-mobile-label">Static seabed image</text>
+                                            <rect x="70" y="90" width="280" height="48" /><text x="210" y="119" class="architecture-mobile-label">io.py · map loader</text>
+                                            <rect x="70" y="160" width="280" height="54" class="architecture-core-block" /><text x="210" y="184" class="architecture-mobile-label"><tspan x="210">core.py</tspan><tspan x="210" dy="18">MicroUUV2D</tspan></text>
+                                            <rect x="20" y="280" width="180" height="64" /><text x="110" y="306" class="architecture-mobile-label"><tspan x="110">resources.py</tspan><tspan x="110" dy="18">resource state</tspan></text>
+                                            <rect x="220" y="280" width="180" height="64" /><text x="310" y="306" class="architecture-mobile-label"><tspan x="310">Observation</tspan><tspan x="310" dy="18">local FOV crop</tspan></text>
+                                            <rect x="70" y="400" width="280" height="54" /><text x="210" y="424" class="architecture-mobile-label"><tspan x="210">render.py</tspan><tspan x="210" dy="18">visualization</tspan></text>
+                                            <rect x="70" y="500" width="280" height="54" /><text x="210" y="524" class="architecture-mobile-label"><tspan x="210">viewer.py</tspan><tspan x="210" dy="18">OpenCV · keyboard</tspan></text>
+                                        </g>
+                                        <g class="architecture-flow">
+                                            <path d="M210 68 V90" marker-end="url(#micro-mobile-arrow)" /><path d="M210 138 V160" marker-end="url(#micro-mobile-arrow)" />
+                                            <path d="M210 214 V245 H110 V280" marker-end="url(#micro-mobile-arrow)" /><path d="M210 245 H310 V280" marker-end="url(#micro-mobile-arrow)" />
+                                            <path d="M110 344 V370 H170 V400" marker-end="url(#micro-mobile-arrow)" /><path d="M310 344 V370 H250 V400" marker-end="url(#micro-mobile-arrow)" />
+                                            <path d="M210 454 V500" marker-end="url(#micro-mobile-arrow)" /><path d="M350 527 H410 V187 H350" marker-end="url(#micro-mobile-arrow)" />
+                                        </g>
+                                    </svg>
+                                </div>
+                            </details>
+                            <div class="project-links">
+                                <a href="https://github.com/PeacockSovereignSystems/MicroTrench-2D"
+                                   target="_blank" rel="noopener noreferrer"
+                                   aria-label="Explore MicroTrench-2D on GitHub">Explore MicroTrench-2D</a>
+                            </div>
+                        </article>
+                        <article class="product-card">
+                            <span class="capability-number">UUV DYNAMICS</span>
+                            <h3>Ambu-Parikshan 1.0</h3>
+                            <p>
+                                A 3D simulator for UUV dynamics, sensing, and control. HydroLab-3D
+                                supports repeatable six-degree-of-freedom and multi-UUV studies,
+                                with an optional viewer. It runs in Python with its package
+                                dependencies.
+                            </p>
+                            <details class="product-architecture">
+                                <summary>TECHNICAL ARCHITECTURE</summary>
+                                <div class="product-architecture-panel">
+                                    <svg class="product-architecture-svg product-architecture-svg-desktop" viewBox="0 0 1000 360" role="img" aria-label="Ambu-Parikshan flow: YAML configuration feeds the application controllers. Command and environmental wrenches combine before HydroLab-3D six-degree-of-freedom dynamics. Vehicle state and sensor data feed logs and an optional viewer, and return as controller feedback.">
+                                        <defs><marker id="ambu-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker></defs>
+                                        <rect class="architecture-core-boundary" x="80" y="140" width="670" height="205" />
+                                        <text class="architecture-boundary-label" x="98" y="134">HYDROLAB-3D SIMULATION CORE</text>
+                                        <g class="architecture-block">
+                                            <rect x="35" y="48" width="200" height="64" /><text x="135" y="76" class="architecture-label"><tspan x="135">YAML scenario</tspan><tspan x="135" dy="20">configuration</tspan></text>
+                                            <rect x="300" y="48" width="200" height="64" class="architecture-core-block" /><text x="400" y="74" class="architecture-label"><tspan x="400">App + controllers</tspan><tspan x="400" dy="20">manual / PID / path</tspan></text>
+                                            <rect x="650" y="48" width="200" height="64" class="architecture-core-block" /><text x="750" y="74" class="architecture-label"><tspan x="750">Body-frame wrench</tspan><tspan x="750" dy="20">force + moment</tspan></text>
+                                            <rect x="100" y="155" width="200" height="64" /><text x="200" y="171" class="architecture-label"><tspan x="200">Environment wrench</tspan><tspan x="200" dy="18">currents · gravity</tspan><tspan x="200" dy="18">buoyancy</tspan></text>
+                                            <circle class="architecture-sum" cx="430" cy="187" r="26" /><text class="architecture-sum-label" x="430" y="194">Σ</text>
+                                            <rect x="520" y="155" width="200" height="64" class="architecture-core-block" /><text x="620" y="181" class="architecture-label"><tspan x="620">HydroLab-3D</tspan><tspan x="620" dy="20">6-DOF dynamics</tspan></text>
+                                            <rect x="520" y="267" width="200" height="64" class="architecture-core-block" /><text x="620" y="293" class="architecture-label"><tspan x="620">Vehicle state</tspan><tspan x="620" dy="20">pose + sensor data</tspan></text>
+                                            <rect x="770" y="267" width="200" height="64" /><text x="870" y="293" class="architecture-label"><tspan x="870">Logs · metrics</tspan><tspan x="870" dy="20">copied viewer data</tspan></text>
+                                        </g>
+                                        <g class="architecture-flow">
+                                            <path d="M235 80 H300" marker-end="url(#ambu-arrow)" /><path d="M500 80 H650" marker-end="url(#ambu-arrow)" />
+                                            <path d="M850 80 H930 V132 H430 V161" marker-end="url(#ambu-arrow)" /><path d="M300 187 H404" marker-end="url(#ambu-arrow)" /><path d="M456 187 H520" marker-end="url(#ambu-arrow)" />
+                                            <path d="M620 219 V267" marker-end="url(#ambu-arrow)" /><path d="M720 321 H770" marker-end="url(#ambu-arrow)" /><path d="M520 299 H20 V22 H400 V48" marker-end="url(#ambu-arrow)" />
+                                        </g>
+                                    </svg>
+                                    <svg class="product-architecture-svg product-architecture-svg-mobile" viewBox="0 0 420 640" role="img" aria-label="Ambu-Parikshan flow: YAML scenario configures the application and controllers. Command and environmental wrenches meet at a summing junction before HydroLab-3D dynamics. Vehicle state feeds logs and the optional viewer and returns as controller feedback.">
+                                        <defs><marker id="ambu-mobile-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker></defs>
+                                        <rect class="architecture-core-boundary" x="10" y="170" width="400" height="440" />
+                                        <text class="architecture-boundary-label" x="20" y="164">HYDROLAB-3D CORE</text>
+                                        <g class="architecture-block">
+                                            <rect x="70" y="18" width="280" height="48" /><text x="210" y="47" class="architecture-mobile-label">YAML scenario config</text>
+                                            <rect x="50" y="88" width="320" height="58" class="architecture-core-block" /><text x="210" y="112" class="architecture-mobile-label"><tspan x="210">App + controllers</tspan><tspan x="210" dy="18">manual / PID / path</tspan></text>
+                                            <rect x="20" y="198" width="180" height="64" class="architecture-core-block" /><text x="110" y="224" class="architecture-mobile-label"><tspan x="110">Body-frame wrench</tspan><tspan x="110" dy="18">force + moment</tspan></text>
+                                            <rect x="220" y="198" width="180" height="64" /><text x="310" y="214" class="architecture-mobile-label"><tspan x="310">Environment τenv</tspan><tspan x="310" dy="17">current · gravity</tspan><tspan x="310" dy="17">buoyancy</tspan></text>
+                                            <circle class="architecture-sum" cx="210" cy="303" r="24" /><text class="architecture-sum-label" x="210" y="309">Σ</text>
+                                            <rect x="70" y="360" width="280" height="54" class="architecture-core-block" /><text x="210" y="384" class="architecture-mobile-label"><tspan x="210">HydroLab-3D</tspan><tspan x="210" dy="18">6-DOF dynamics</tspan></text>
+                                            <rect x="70" y="450" width="280" height="54" class="architecture-core-block" /><text x="210" y="474" class="architecture-mobile-label"><tspan x="210">Vehicle state</tspan><tspan x="210" dy="18">pose + sensor data</tspan></text>
+                                            <rect x="70" y="540" width="280" height="54" /><text x="210" y="564" class="architecture-mobile-label"><tspan x="210">Logs · metrics</tspan><tspan x="210" dy="18">copied viewer data</tspan></text>
+                                        </g>
+                                        <g class="architecture-flow">
+                                            <path d="M210 66 V88" marker-end="url(#ambu-mobile-arrow)" /><path d="M210 146 V174 H110 V198" marker-end="url(#ambu-mobile-arrow)" />
+                                            <path d="M200 230 H210 V279 H186" marker-end="url(#ambu-mobile-arrow)" /><path d="M310 262 V303 H234" marker-end="url(#ambu-mobile-arrow)" />
+                                            <path d="M210 327 V360" marker-end="url(#ambu-mobile-arrow)" /><path d="M210 414 V450" marker-end="url(#ambu-mobile-arrow)" /><path d="M210 504 V540" marker-end="url(#ambu-mobile-arrow)" />
+                                            <path d="M70 477 H20 V117 H50" marker-end="url(#ambu-mobile-arrow)" />
+                                        </g>
+                                    </svg>
+                                </div>
+                            </details>
+                            <div class="project-links">
+                                <a href="https://github.com/PeacockSovereignSystems/Ambu-Parikshan"
+                                   target="_blank" rel="noopener noreferrer"
+                                   aria-label="Explore Ambu-Parikshan 1.0 on GitHub">Explore Ambu-Parikshan 1.0</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="section-rule section-rule-bottom" aria-hidden="true"></div>
+
+                </section>
+
+                <section class="content-section reveal research-engagement" id="research-partnerships" data-section aria-labelledby="research-partnerships-title">
+                        <header class="section-header engagement-heading">
+                            <div>
+                                <p class="section-kicker">BEYOND THE PUBLIC SHOWCASE</p>
+                                <h2 id="research-partnerships-title">Research Partnerships &amp; Strategic Engagement</h2>
+                            </div>
+                        </header>
+                        <div class="engagement-introduction">
+                            <p>
+                                Peacock Dynamics welcomes engagement with research institutions,
+                                industry collaborators, and prospective strategic partners
+                                interested in exploring our work beyond the publicly available
+                                research portfolio.
+                            </p>
+                            <p>
+                                Our public showcase highlights selected simulation tools,
+                                research implementations, and experimental results. Additional
+                                technical demonstrations, research discussions, and selected
+                                implementation details may be made available through direct
+                                engagement.
+                            </p>
+                        </div>
+
+                        <div class="engagement-grid" role="group" aria-label="Ways to engage with Peacock Dynamics">
+                            <article class="engagement-card">
+                                <span class="capability-number">01 · TECHNICAL EXCHANGE</span>
+                                <h4>Technical Demonstrations</h4>
+                                <p>
+                                    Explore selected simulation recordings, experimental results,
+                                    and capability demonstrations through direct technical engagement.
+                                </p>
+                                <ul class="engagement-topics" aria-label="Technical demonstration topics">
+                                    <li>Simulation Demonstrations</li>
+                                    <li>Experimental Results</li>
+                                    <li>Technical Briefings</li>
+                                </ul>
+                            </article>
+
+                            <article class="engagement-card">
+                                <span class="capability-number">02 · SHARED RESEARCH</span>
+                                <h4>Research &amp; Engineering Collaboration</h4>
+                                <p>
+                                    Engage with our research methodologies, system architectures,
+                                    validation approaches, and ongoing investigations in marine
+                                    robotics and autonomous systems.
+                                </p>
+                                <ul class="engagement-topics" aria-label="Research and engineering collaboration topics">
+                                    <li>Research Collaboration</li>
+                                    <li>Architecture Discussions</li>
+                                    <li>Applied R&amp;D</li>
+                                </ul>
+                            </article>
+
+                            <article class="engagement-card">
+                                <span class="capability-number">03 · LONG-TERM ALIGNMENT</span>
+                                <h4>Strategic Partnerships &amp; Investment</h4>
+                                <p>
+                                    We welcome discussions with prospective industry partners and
+                                    strategic investors interested in research collaboration,
+                                    technology development, and future applications of autonomous
+                                    marine systems.
+                                </p>
+                                <ul class="engagement-topics" aria-label="Strategic engagement topics">
+                                    <li>Industry Partnerships</li>
+                                    <li>Strategic Collaboration</li>
+                                    <li>Investment Discussions</li>
+                                </ul>
+                            </article>
+                        </div>
+
+                        <div class="engagement-contact">
+                            <div>
+                                <p class="section-kicker">DIRECT TECHNICAL ENGAGEMENT</p>
+                                <h4>Interested in Exploring Our Work?</h4>
+                                <p>
+                                    Connect with Peacock Dynamics to request a research briefing,
+                                    discuss potential collaboration, or explore strategic engagement
+                                    opportunities.
+                                </p>
+                            </div>
+                            <div class="engagement-contact-actions">
+                                <details class="briefing-request">
+                                    <summary class="primary-button engagement-cta">REQUEST A RESEARCH BRIEFING</summary>
+                                    <form class="briefing-form" data-briefing-form>
+                                    <div class="briefing-form-grid">
+                                        <label>
+                                            Name
+                                            <input name="name" type="text" autocomplete="name" required>
+                                        </label>
+                                        <label>
+                                            Email
+                                            <input name="email" type="email" autocomplete="email" required>
+                                        </label>
+                                        <label>
+                                            Organization <span>(optional)</span>
+                                            <input name="organization" type="text" autocomplete="organization">
+                                        </label>
+                                        <label>
+                                            Area of interest
+                                            <select name="area" required>
+                                                <option value="" selected disabled>Select an area</option>
+                                                <option>Technical demonstrations</option>
+                                                <option>Research and engineering collaboration</option>
+                                                <option>Strategic partnership or investment</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </label>
+                                        <label class="briefing-message-field">
+                                            Message
+                                            <textarea name="message" rows="5" required placeholder="Tell us what you would like to explore."></textarea>
+                                        </label>
+                                    </div>
+                                    <input type="hidden" name="_subject" value="Peacock Dynamics | Research &amp; Strategic Engagement Inquiry">
+                                    <button class="primary-button" type="submit">SEND INQUIRY</button>
+                                    <p class="briefing-form-note">Your message is sent through FormSubmit for delivery to Peacock Dynamics.</p>
+                                    <p class="briefing-form-status" data-briefing-status role="status" aria-live="polite"></p>
+                                    </form>
+                                </details>
+                                <p class="briefing-email-fallback">
+                                    If the briefing form doesn’t work, email
+                                    <a data-contact-link data-contact-label
+                                       data-contact-subject="Peacock Dynamics | Research &amp; Strategic Engagement Inquiry"
+                                       href="#">lightfallpriest@gmail.com</a> directly.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="engagement-confidentiality">
+                            Additional technical materials may be shared selectively, subject to
+                            the nature of the inquiry and applicable confidentiality considerations.
+                        </p>
+                        <div class="section-rule section-rule-bottom engagement-lower-rule" aria-hidden="true"></div>
+                </section>
+
+
+                <!-- =================================================
+                     TECHNICAL LINEAGE
+                     ================================================= -->
+
+                <section
+                    class="content-section reveal"
+                    id="lineage"
+                    data-section
+                >
+                    <header class="section-header">
+
+                        <div>
+                            <p class="section-kicker">
+                                RESEARCH BACKGROUND
+                            </p>
+
+                            <h2>
+                                Earlier robotics work behind our UUV research
+                            </h2>
+                        </div>
+
+                    </header>
+
+                    <p class="section-introduction">
+                        Our marine research builds on earlier work in aerial and ground robotics, control, perception, mapping, and simulation. These studies and tools are the starting point for our current UUV work.
+                    </p>
+
+
+<!-- Capability Layer 01 -->
+
+<article class="capability-row reveal">
+
+    <div class="capability-media">
+        <img
+            src="assets/images/animations/ppo_trajectory.gif"
+            alt="PPO-controlled drone navigating a vegetation utility field using local visual observations"
+            loading="lazy"
+        >
+    </div>
+
+    <div class="capability-copy">
+
+        <span class="capability-number">
+            RESEARCH AREA 01
+        </span>
+
+        <h3>
+            Local Navigation and Coverage.
+        </h3>
+
+        <p>
+            MicroUAV-2D let us test local-observation navigation and discrete
+            movement on a CPU-only grid. AgriDroneRL used PPO to plan
+            first-visit coverage across a vegetation utility field. This work
+            gave us tools to test navigation and coverage before adding
+            underwater vehicle physics.
+        </p>
+
+        <div class="project-links">
+            <a
+                href="https://github.com/lightfallpriest/MicroUAV-2D"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the MicroUAV-2D project on GitHub"
+            >
+                MicroUAV-2D
+            </a>
+
+            <a
+                href="https://github.com/lightfallpriest/AgriDroneRL"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the AgriDroneRL project on GitHub"
+            >
+                AgriDroneRL
+            </a>
+        </div>
+
+    </div>
+
+</article>
+
+
+<!-- Capability Layer 02 -->
+
+<article class="capability-row capability-row-reverse reveal">
+
+    <div class="capability-media">
+        <img
+            src="assets/images/animations/final_hybrid_swarm.gif"
+            alt="Hybrid multi-agent swarm coordinating coverage through learned navigation, repulsion, graph consensus, and adaptive roles"
+            loading="lazy"
+        >
+    </div>
+
+    <div class="capability-copy">
+
+        <span class="capability-number">
+            RESEARCH AREA 02
+        </span>
+
+        <h3>
+            Multi-Robot Coordination.
+        </h3>
+
+        <p>
+            PPO-Driven Swarm Control combined learned movement, repulsion,
+            graph consensus, and stochastic role assignment. In simulation,
+            it eliminated 138 close encounters while maintaining coordinated
+            coverage. The Boustrophedon Navigator completed lane coverage with
+            a mean cross-track error of 0.0518. We are adapting these methods
+            to marine vehicles, where teams must work with limited communication.
+        </p>
+
+        <div class="project-links">
+            <a
+                href="https://github.com/lightfallpriest/PPO-driven-Swarm-Control"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the PPO-Driven Swarm Control project on GitHub"
+            >
+                PPO-Driven Swarm Control
+            </a>
+
+            <a
+                href="https://github.com/lightfallpriest/first_order_boustrophedon_navigator"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the First-Order Boustrophedon Navigator project on GitHub"
+            >
+                Boustrophedon Navigator
+            </a>
+        </div>
+
+    </div>
+
+</article>
+
+
+                    <!-- Capability Layer 03 -->
+
+<article class="capability-row reveal">
+
+    <div class="capability-media">
+        <img
+            src="assets/images/animations/reflectivity.gif"
+            alt="Perception visualization showing range-aware sensor interpretation and semantic mapping"
+            loading="lazy"
+        >
+    </div>
+
+    <div class="capability-copy">
+
+        <span class="capability-number">
+            RESEARCH AREA 03
+        </span>
+
+        <h3>
+            Perception and Mapping.
+        </h3>
+
+        <p>
+            Reflect-Aug-Seg tested range-aware LiDAR augmentation and found
+            measurable improvement in semantic segmentation using reflectivity
+            proxies. VLMaps stored spatial memory with visual-language
+            embeddings and open-vocabulary queries. Both studies used ground
+            or indoor settings. We are assessing which ideas could transfer to
+            underwater perception and mapping.
+        </p>
+
+        <div class="project-links">
+            <a
+                href="https://github.com/lightfallpriest/reflect-aug-seg"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the Reflect-Aug-Seg project on GitHub"
+            >
+                Reflect-Aug-Seg
+            </a>
+
+            <a
+                href="https://github.com/lightfallpriest/vlmaps-reimplementation"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the VLMaps Reimplementation project on GitHub"
+            >
+                VLMaps Reimplementation
+            </a>
+        </div>
+
+    </div>
+
+</article>
+
+
+                </section>
+
+
+                
+<!-- =================================================
+     FOUNDING TEAM
+     ================================================= -->
+
+<section
+    class="content-section reveal"
+    id="team"
+    data-section
+>
+    <header class="section-header">
+
+        <div>
+
+            <h2>
+                Founders
+            </h2>
+
+        </div>
+
+    </header>
+
+    <div class="team-grid">
+
+        <!-- Ayushman Mishra -->
+
+        <article class="team-card founder-card">
+            <figure class="founder-photo">
+                <img
+                    src="assets/images/founders/ayushman-mishra.jpg"
+                    alt="Ayushman Mishra seated beside a river in a black T-shirt"
+                    loading="lazy"
+                >
+            </figure>
+            <div class="team-card-copy">
+
+                <span class="team-role">
+                    FOUNDER · MODELING · SIMULATION · AUTONOMY · SWARM CONTROL
+                </span>
+
+                <h3>
+                    Ayushman Mishra
+                </h3>
+
+                <p>
+                    Ayushman is a robotics engineer focused on control,
+                    modeling, simulation, reinforcement learning, perception,
+                    and multi-agent autonomy. His earlier work includes swarm
+                    coverage, UAV navigation, LQR disturbance rejection,
+                    visual servoing, and terrain reconstruction.
+                </p>
+
+                <p>
+                    At Peacock Dynamics, he leads research on UUV autonomy,
+                    simulation, and swarm coordination. His current focus is
+                    on teams that must work with limited communication,
+                    uncertain dynamics, and incomplete sensing. His work has
+                    used ROS2, Gazebo, and PX4.
+                </p>
+
+                <div class="project-links">
+                    <a
+                        href="https://www.linkedin.com/in/lightfallpriest/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open Ayushman Mishra's LinkedIn profile"
+                    >
+                        LinkedIn
+                    </a>
+
+                    <a
+                        href="https://github.com/lightfallpriest"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open Ayushman Mishra's GitHub profile"
+                    >
+                        GitHub
+                    </a>
+
+                    <a
+                        href="#"
+                        data-contact-link
+                        aria-label="Email Ayushman Mishra"
+                    >
+                        Email
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- Rajeev Tidke -->
+
+        <article class="team-card founder-card">
+            <figure class="founder-photo">
+                <img
+                    src="assets/images/founders/rajeev-tidke.jpeg"
+                    alt="Rajeev Tidke standing outdoors beneath a wooden cross"
+                    loading="lazy"
+                >
+            </figure>
+            <div class="team-card-copy">
+
+                <span class="team-role">
+                    CO-FOUNDER · MODELING · SIMULATION · AERODYNAMICS · R&amp;D
+                </span>
+
+                <h3>
+                    Rajeev Tidke
+                </h3>
+
+                <p>
+                    A mechanical engineer, Rajeev works in aerospace design,
+                    computational fluid dynamics, structural analysis, and
+                    product development. His earlier work includes UAV
+                    aerodynamics, CFD and FEA, numerical optimization, genetic
+                    algorithms, propulsion, CAD, prototypes, electric-wheel
+                    dynamometers, and solid rocket motor systems.
+                </p>
+
+                <p>
+                    At Peacock Dynamics, he leads mechanical engineering and
+                    R&amp;D, taking concepts through design, simulation,
+                    prototyping, and testing. This work connects the autonomy
+                    software to the physical vehicle and its hardware.
+                </p>
+
+                <div class="project-links">
+                    <a
+                        href="https://www.linkedin.com/in/rajeev-tidke-982138283/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open Rajeev Tidke's LinkedIn profile"
+                    >
+                        LinkedIn
+                    </a>
+
+                    <a
+                        href="https://github.com/rajeevtidke"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open Rajeev Tidke's GitHub profile"
+                    >
+                        GitHub
+                    </a>
+
+                    <a
+                        href="mailto:rajeevtidke.rt@gmail.com"
+                        aria-label="Email Rajeev Tidke"
+                    >
+                        Email
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+</section>
+                
+
+<!-- =================================================
+     RESEARCH QUESTIONS
+     ================================================= -->
+
+<section
+    class="content-section reveal"
+    id="questions"
+    data-section
+>
+    <header class="section-header">
+
+        <div>
+            <p class="section-kicker">
+                RESEARCH QUESTIONS
+            </p>
+
+            <h2>
+                Questions shaping our UUV research
+            </h2>
+        </div>
+
+    </header>
+
+    <ol class="question-list">
+
+        <li>
+            <span class="question-number">01</span>
+
+            <div>
+                <h3>
+                    How should a team divide a survey?
+                </h3>
+
+                <p>
+                    When several vehicles map or inspect an area, how can
+                    they divide the work without leaving gaps or repeating
+                    each other’s routes?
+                </p>
+            </div>
+        </li>
+
+        <li>
+            <span class="question-number">02</span>
+
+            <div>
+                <h3>
+                    How do currents affect vehicle control?
+                </h3>
+
+                <p>
+                    Currents, drag, sensor noise, and localization drift make
+                    a UUV’s motion hard to predict. We study how control
+                    methods perform when the model is incomplete.
+                </p>
+            </div>
+        </li>
+
+        <li>
+            <span class="question-number">03</span>
+
+            <div>
+                <h3>
+                    What can vehicles do with limited communication?
+                </h3>
+
+                <p>
+                    Underwater links can be slow or unreliable. We study
+                    coordination methods that let each vehicle make local
+                    decisions and share updates when a connection is available.
+                </p>
+            </div>
+        </li>
+
+        <li>
+            <span class="question-number">04</span>
+
+            <div>
+                <h3>
+                    How do we move from simulation to field tests?
+                </h3>
+
+                <p>
+                    Our algorithms will need to work with onboard computers,
+                    sensors, propulsion, and vehicle software. Integration
+                    and controlled trials are the next steps toward evaluating
+                    them on marine systems.
+                </p>
+            </div>
+        </li>
+
+    </ol>
+</section>
+
+
+
+<!-- =================================================
+     CONTACT / FOOTER
+     ================================================= -->
+
+<footer
+    class="site-footer reveal"
+    id="contact"
+>
+    <div class="footer-announcement">
+        <strong>
+            We’re building a research program in UUV autonomy and are open to research collaborations, technical partnerships, and investment. Get in touch to discuss integrating and testing these methods with marine vehicles.
+        </strong>
+
+        <a href="#" data-contact-link data-contact-label>
+        </a>
+    </div>
+
+                    <nav
+                        class="footer-navigation"
+                        aria-label="Footer navigation"
+                    >
+                        <a href="#mission">
+                            <span class="footer-icon-slot" aria-hidden="true">
+                                <img src="assets/icons/mission.svg" alt="">
+                            </span>
+                            Research program
+                        </a>
+
+                        <a href="#products">
+                            <span class="footer-icon-slot" aria-hidden="true">
+                                <img src="assets/icons/products.svg" alt="">
+                            </span>
+                            Our Products
+                        </a>
+
+                        <a href="#lineage">
+                            <span class="footer-icon-slot" aria-hidden="true">
+                                <img src="assets/icons/technology.svg" alt="">
+                            </span>
+                            Research Background
+                        </a>
+
+
+                        <a href="#team">
+                            <span class="footer-icon-slot" aria-hidden="true">
+                                <img src="assets/icons/team.svg" alt="">
+                            </span>
+                            Founders
+                        </a>
+
+                        <a href="#questions">
+                            <span class="footer-icon-slot" aria-hidden="true">
+                                <img src="assets/icons/questions.svg" alt="">
+                            </span>
+                            Research Questions
+                        </a>
+                    </nav>
+
+                    <p class="pss-return">
+                        <a href="../index.html#division-selection">← Division selection</a>
+                    </p>
+
+                    <div class="footer-meta">
+                        <p>
+                            © <span id="current-year"></span>
+                            Peacock Dynamics.
+                        </p>
+
+                        <a href="#top">
+                            Back to top ↑
+                        </a>
+                    </div>
+                </footer>
+
+            </main>
+        </div>
+    </div>
+
+    <a
+        class="back-to-top"
+        id="back-to-top"
+        href="#top"
+        aria-label="Back to top"
+        hidden
+    >
+        ↑ TOP
+    </a>
+</body>
+</html>

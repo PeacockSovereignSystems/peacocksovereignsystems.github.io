@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="The Peacock Sovereign Systems gateway to Peacock Dynamics, Peacock Orbital Empire and Peacock Terrestrial Empire.">
+    <title>Peacock Sovereign Systems | Division Gateway</title>
+    <script>
+        (() => {
+            const navigation = performance.getEntriesByType?.("navigation")[0];
+            if (location.hash === "#division-selection" || navigation?.type === "back_forward" ||
+                (!navigation && performance.navigation?.type === 2)) {
+                document.documentElement.classList.add("skip-gateway-intro");
+            }
+            window.addEventListener("pageshow", (event) => {
+                if (event.persisted) document.documentElement.classList.add("skip-gateway-intro");
+            });
+        })();
+    </script>
+    <style>.skip-gateway-intro .intro { display: none !important; }</style>
+    <link rel="icon" type="image/png" href="./assets/pss-logo.png">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./gateway-theme.css?v=land-gray-1">
+    <script src="./script.js?v=console-1" defer></script>
+</head>
+<body class="gateway-page">
+    <div class="intro" aria-hidden="true">
+        <div class="intro-identity">
+            <img src="./assets/pss-logo.png" alt="" width="180" height="197">
+            <span>Peacock Sovereign Systems</span>
+            <small>From the abyss to the stars.</small>
+        </div>
+    </div>
+
+    <div class="console-shell" id="division-selection">
+        <header class="console-header">
+            <div class="console-brand">
+                <span class="brand-ring"><img src="./assets/pss-logo.png" alt="" width="36" height="39"></span>
+                <span>Peacock Sovereign Systems</span>
+            </div>
+        </header>
+
+        <main class="console-main">
+            <div class="console-heading">
+                <h1>Where are we <em>navigating?</em></h1>
+                <p>From the abyss to the stars.</p>
+            </div>
+
+            <div class="division-console">
+                <div class="division-preview" data-preview="ocean" aria-hidden="true">
+                    <div class="preview-image">
+                        <img id="preview-image" src="./assets/ocean-graph.svg?v=purple-gold-1" alt="" width="800" height="360">
+                    </div>
+                    <div class="preview-caption">
+                        <span class="console-label" id="preview-label">// ocean_systems</span>
+                        <span class="preview-title" id="preview-title">Peacock Dynamics</span>
+                    </div>
+                </div>
+
+                <nav class="division-list" aria-label="Select a division">
+                    <a class="route-link is-previewed" data-division="ocean" href="./dynamics/index.html">
+                        <img class="route-thumb" src="./assets/ocean-graph.svg?v=purple-gold-1" alt="" width="800" height="360">
+                        <span class="route-index">01</span>
+                        <span class="route-copy">
+                            <span class="route-label">// ocean_systems</span>
+                            <strong>Peacock Dynamics</strong>
+                            <span class="route-description">Underwater autonomy, marine robotics and simulation research.</span>
+                        </span>
+                        <span class="route-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="route-link" data-division="land" href="./land/index.html">
+                        <img class="route-thumb" src="./assets/terrestrial-graph.svg?v=purple-gold-1" alt="" width="800" height="360">
+                        <span class="route-index">02</span>
+                        <span class="route-copy">
+                            <span class="route-label">// land_systems</span>
+                            <strong>Peacock Terrestrial Empire</strong>
+                            <span class="route-description">Under construction</span>
+                        </span>
+                        <span class="route-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="route-link" data-division="space" href="./orbital/index.html">
+                        <img class="route-thumb" src="./assets/air-space-graph.svg?v=purple-gold-1" alt="" width="800" height="360">
+                        <span class="route-index">03</span>
+                        <span class="route-copy">
+                            <span class="route-label">// air_and_space_system</span>
+                            <strong>Peacock Orbital Empire</strong>
+                            <span class="route-description">Spacecraft autonomy, orbital intelligence and distributed space systems.</span>
+                        </span>
+                        <span class="route-arrow" aria-hidden="true">→</span>
+                    </a>
+                </nav>
+            </div>
+        </main>
+
+        <footer class="console-footer">
+            <p>Sovereignty. Singularity. Control.</p>
+            <p lang="sa">संप्रभुता। एकत्व। नियंत्रण।</p>
+        </footer>
+    </div>
+</body>
+</html>
